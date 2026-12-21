@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#050505"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Game Development</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#050505"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Game Development - Mustafa Syed</title><meta name="description" content="Playable projects where I practise logic, systems and performance: an emulator and two zombie-survival games, in 2D and 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Saira+Condensed:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <style>
 /* Concept: a classified dossier. Black and gunmetal, ivory type, one brushed-gold accent, typewriter file labels. */
 :root {
@@ -453,27 +453,7 @@ a.avail:focus-visible { box-shadow: inset 0 0 0 2px var(--lit); }
 .lbx .lbc { display: block; margin-left: auto; padding: 8px 14px; }
 @media (max-width: 520px) { .contact { padding: 28px 16px; } .mout { padding: 14px; } .mout code { font-size: 0.78rem; } .mout .mact { display: grid; grid-template-columns: 1fr; } .mout .mact .btn { text-align: center; } .tile { width: calc(50% - 6px); } .sgroup { padding: 16px; } }
 </style>
-<style id="mw-theme">
-/* ---- homepage + games: tactical details ---- */
-nav b { font-family: var(--f-wide); font-weight: 400; font-size: 1rem; letter-spacing: 0.22em; padding-bottom: 6px; border-bottom: 1px solid var(--ink); }
-nav ul { font-family: var(--f-display); font-weight: 600; font-size: 0.98rem; letter-spacing: 0.16em; }
-nav a { position: relative; transition: color .2s; }
-nav ul a:not(.navc)::after, nav .navres::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -5px; height: 1px; background: var(--ink); transition: right .25s ease; }
-nav ul a:not(.navc):hover::after, nav .navres:hover::after { right: 0; }
-nav .navres { position: relative; }
-nav a[aria-current="true"] { border-bottom: 0; }
-nav a[aria-current="true"]:not(.navc)::after { right: 0; }
-nav a:hover, nav .navres:hover { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.55); }
-nav.stuck { background: rgba(5,5,5,.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-nav a.navc:hover { color: #000; text-shadow: none; }
-.avail { color: #cfcfcf; }
-a.avail .av-dot { box-shadow: 0 0 8px #fff; }
-
-.hero h1 { font-family: var(--f-wide); font-weight: 400; font-size: clamp(1.55rem, 7.1vw, 4.25rem); letter-spacing: 0.04em; line-height: 1.08; }
-@media (min-width: 900px) { .hero h1, .hero > .label, .hero .sub { max-width: calc(100% - 290px); } }
-.hero .sub { font-family: var(--f-display); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: clamp(1.15rem, 2.6vw, 1.65rem); max-width: none; color: #e6e6e6; }
-.hero::before { display: none; }
-.roles .caret { width: 9px; background: #fff; }
+<style>.roles .caret { width: 9px; background: #fff; }
 .roles #tw { text-transform: uppercase; letter-spacing: 0.14em; }
 .strip b { font-family: var(--f-wide); font-weight: 400; letter-spacing: 0.02em; font-size: 1.75rem; color: #fff; }
 .cell b, .pstats b { font-family: var(--f-display); font-weight: 700; letter-spacing: 0.01em; }
@@ -552,6 +532,7 @@ body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-in
 .btn.solid:hover { background: transparent; color: #fff; border-color: #fff; }
 .btn.solid:hover::after { background: linear-gradient(100deg, transparent, rgba(255,255,255,.25), transparent); }
 </style>
+<link rel="stylesheet" href="pages.css">
 
 <div id="bgfx" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="lat"></div><canvas id="sparks"></canvas></div>
 <div id="prog" aria-hidden="true"></div>
