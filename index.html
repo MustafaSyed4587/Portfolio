@@ -770,12 +770,12 @@ function step(d){
 $$('[data-step]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.step)));
 sheet.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target.tagName!=='SELECT')step(d)});
 function open(tile,key){
- from=tile;tile.style.viewTransitionName='sheet';
+ from=tile;tiles.forEach(t=>t.style.viewTransitionName='');tile.style.viewTransitionName='sheet';
  move(()=>{tile.style.viewTransitionName='';sheet.style.viewTransitionName='sheet';sheet.showModal();fill(key)});
 }
 function shut(){
- const v=move(()=>{sheet.close();sheet.style.viewTransitionName='';from.style.viewTransitionName='sheet'});
- const clear=()=>from.style.viewTransitionName='';v?v.finished.finally(clear):clear();
+ const t=from,v=move(()=>{sheet.close();sheet.style.viewTransitionName='';t.style.viewTransitionName='sheet'});
+ const clear=()=>t.style.viewTransitionName='';v?v.finished.finally(clear):clear();
 }
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)open(b.closest('.tile'),b.dataset.open)});
 sheet.addEventListener('cancel',e=>{e.preventDefault();shut()});
