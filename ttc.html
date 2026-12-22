@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#050505"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TTC Bus Delay Dashboard - Mustafa Syed</title><meta name="description" content="TTC Bus Delay Dashboard, a project by Mustafa Syed."><style id="sbcss">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#050505"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>TTC Bus Delay Dashboard - Mustafa Syed</title><meta name="description" content="TTC Bus Delay Dashboard, a project by Mustafa Syed."><link rel="canonical" href="https://mustafa-syed.vercel.app/ttc.html"><meta property="og:type" content="website"><meta property="og:url" content="https://mustafa-syed.vercel.app/ttc.html"><meta property="og:title" content="TTC Bus Delay Dashboard"><meta property="og:description" content="TTC Bus Delay Dashboard, a project by Mustafa Syed."><meta property="og:image" content="https://mustafa-syed.vercel.app/img/ttc.jpg"><meta name="twitter:card" content="summary_large_image"><style id="sbcss">
 html body{margin:0;padding-top:56px!important}
 [hidden]{display:none!important}
 #sb{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:48px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:0 12px;background:#050505;border-bottom:1px solid #FFFFFF;font:500 13px/1 "Inter","Helvetica Neue",Arial,sans-serif;color:#F2F2F2}
@@ -255,7 +255,7 @@ $("kpis").innerHTML = [
   [N(ov.incidents), "delay incidents", ""],
   [N(ov.total_delay_hours), "hours of delay in total", ""],
   [ov.median_delay_min + " min", "median delay per incident", ""],
-  [P(longDiv / longAll), "of delays over 3 hours were diversions (" + N(longDiv) + " of " + N(longAll) + ")", "hot"],
+  [P(longDiv / longAll), "of delays of 3 hours or more were diversions (" + N(longDiv) + " of " + N(longAll) + ")", "hot"],
 ].map((k) => '<div class="kpi ' + k[2] + '"><b>' + k[0] + "</b><span>" + k[1] + "</span></div>").join("");
 
 /* finding 1 */
@@ -347,7 +347,7 @@ const mo = D.monthly;
 
 /* recommendations */
 $("recs").innerHTML = [
-  ["Report diversions on their own line", "Diversions are " + P(div.shareInc, 1) + " of incidents yet " + P(div.shareMin) + " of delay minutes, and " + P(longDiv / longAll) + " of delays over 3 hours. Mixing them into one delay total hides both problems.", "Median 70 min vs 12 min for all other incidents"],
+  ["Report diversions on their own line", "Diversions are " + P(div.shareInc, 1) + " of incidents yet " + P(div.shareMin) + " of delay minutes, and " + P(longDiv / longAll) + " of delays of 3 hours or more. Mixing them into one delay total hides both problems.", "Median 70 min vs 12 min for all other incidents"],
   ["Cut the \"Other\" equipment code", "One code, \"Other\" under equipment failures, covers " + N(efo.n) + " incidents, about " + P(efo.share) + " of the total. A more specific code list would show which failures to fix first.", N(efo.n) + " incidents with no specific cause"],
   ["Cover the 2 to 7 pm window with spare operators", "\"No operator available\" caused " + N(tfcno.n) + " incidents (" + P(tfcno.n / totalInc, 1) + "), and " + P(tfcno.peak) + " of them land in the afternoon rush, above that window's " + P(D.peak) + " share of all incidents.", P(tfcno.peak) + " in the window vs " + P(D.peak) + " overall"],
 ].map((r) => '<div class="rec"><h3>' + r[0] + "</h3><p>" + r[1] + '</p><p class="ev">' + r[2] + "</p></div>").join("");
