@@ -53,7 +53,7 @@ footer{margin-top:36px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
   <h1>SSH Log Threat Hunt</h1>
   <p class="sub">A Python tool that reads a server's SSH login log, finds brute-force and credential-guessing attacks, and maps each finding to the MITRE ATT&amp;CK technique it belongs to.</p>
 </header>
-<p class="note">The log is synthetic. I generated one week of logins for a fictional server, with four attacks hidden inside, so I could check the detector against known answers. All IP addresses come from ranges reserved for documentation. No real system was scanned or accessed. The original files were lost, so I rebuilt the generator and detector, and the figures here come from the rebuilt version. <a href="https://github.com/MustafaSyed4587/Portfolio/tree/main/ssh-detector" style="color:inherit">See the code</a>.</p>
+<p class="note">The log is synthetic. It covers one generated week of logins for a fictional server, with four attacks hidden inside, so the detector can be checked against known answers. All IP addresses come from ranges reserved for documentation. No real system was scanned or accessed. The original files were lost, so the generator and detector were rebuilt, and the figures here come from the rebuilt version. <a href="https://github.com/MustafaSyed4587/Portfolio/tree/main/ssh-detector" style="color:inherit">See the code</a>.</p>
 
 <div class="tiles" id="tiles"></div>
 
@@ -65,9 +65,9 @@ footer{margin-top:36px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
 <section><h2>Did it work?</h2>
 <div class="two">
   <div class="card"><h3>Scorecard</h3><ul id="score"></ul></div>
-  <div class="card"><h3>What I learned</h3><ul>
-    <li>My first version caught 3 of the 4 hidden attacks. A "low and slow" attacker, six guesses spread over a day, stayed under my 5-minute rule.</li>
-    <li>I added a 24-hour rule for that case, re-ran it, and confirmed it flagged nobody legitimate.</li>
+  <div class="card"><h3>What the test showed</h3><ul>
+    <li>The first version caught 3 of the 4 hidden attacks. A "low and slow" attacker, six guesses spread over a day, stayed under the 5-minute rule.</li>
+    <li>A 24-hour rule fixed that case without flagging anyone legitimate.</li>
     <li>Thresholds are judgment calls. Too strict misses attackers, too loose buries the analyst in false alarms.</li></ul></div>
 </div></section>
 
