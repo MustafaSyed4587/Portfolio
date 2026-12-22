@@ -82,67 +82,70 @@ footer { margin-top:40px; font-family:var(--f-mono); font-size:.76rem; color:var
 </div>
 <script>
 var P = [
- {n:1,t:"Accountability",q:"Is someone named as responsible, and can people reach them?",
+ {n:1,no:"accountab|responsible|have (a|any) privacy officer|name (a|any)",t:"Accountability",q:"Is someone named as responsible, and can people reach them?",
   sig:[/\b(privacy officer|chief privacy|designated (individual|person|contact)|responsible for (privacy|compliance|protecting)|accountab)/i,
        /\b(contact (us|our privacy|the privacy)|privacy@|questions? (about|regarding|concerning) (this|our|your))/i,
        /\b(third part(y|ies)|service providers?|contractors?)\b.{0,120}\b(protect|safeguard|contract|agreement|same (level|standard)|comparable)/i],
   fix:"Name a person or role responsible for privacy, give a way to contact them, and say how outside service providers are held to the same standard."},
- {n:2,t:"Identifying purposes",q:"Does it say why information is collected, before or when it is collected?",
+ {n:2,no:"explain|say why|tell you why|state",t:"Identifying purposes",q:"Does it say why information is collected, before or when it is collected?",
   sig:[/\bpurposes?\b/i,
        /\b(we|the (organization|charity|company)) (collects?|uses?|processes?)\b.{0,140}\b(to|in order to|for)\b/i,
        /\b(at or before|at the time (we|of)|before we collect|new purpose|another purpose)/i],
   fix:"List each reason you collect personal information, say it at or before collection, and promise to ask again before using it for a new purpose."},
- {n:3,t:"Consent",q:"Does it explain how consent is given, and how it can be withdrawn?",
+ {n:3,no:"ask|seek|obtain|request|require|need|withdraw|opt[- ]?out|revoke|unsubscribe",t:"Consent",q:"Does it explain how consent is given, and how it can be withdrawn?",
   sig:[/\bconsent\b/i,
        /\b(withdraw|revoke|opt[- ]?out|unsubscribe|change your mind)/i,
        /\b(by (using|providing|submitting|signing)|you (agree|permit|allow)|we (ask|seek|obtain|request) (for )?(your )?(permission|consent))/i],
   fix:"Explain how you get consent, what you do when someone says no, and how they can withdraw consent later."},
- {n:4,t:"Limiting collection",q:"Does it promise to collect only what is needed?",
+ {n:4,no:"limit",t:"Limiting collection",q:"Does it promise to collect only what is needed?",
   sig:[/\b(only|just) (collect|gather|ask)|collect only|limit(ed|s|ing)? (the )?collection|no more than|minimum|(do not|don't|never) collect/i,
        /\b(necessary|required|relevant) (for|to)\b|\bnecessary\b/i,
        /\b(lawful|fair) (and|means)|fairly and lawfully|fair and lawful/i],
   fix:"State that you collect only what is needed for the stated purposes, and by fair and lawful means."},
- {n:5,t:"Limiting use, disclosure, and retention",q:"Does it limit who sees the information and how long it is kept?",
+ {n:5,no:"delete|destroy|anonymi[sz]e|limit",t:"Limiting use, disclosure, and retention",q:"Does it limit who sees the information and how long it is kept?",
   sig:[/\b(retain|retention|keep (your )?(personal )?(information|data|records)|stored for)\b/i,
        /\b(delete|destroy|shred|anonymi[sz]e|dispose|de-identif)/i,
        /\b(not|never) (sell|share|rent|trade|disclose)|only (share|disclose)|disclos(e|ure)/i],
   fix:"Say who may use or receive the information, never sell it, and give a retention period plus how it is deleted or anonymized."},
- {n:6,t:"Accuracy",q:"Does it address keeping information correct and current?",
+ {n:6,no:"correct|update|verify|check|guarantee|keep",t:"Accuracy",q:"Does it address keeping information correct and current?",
   sig:[/\b(accurate|accuracy|up[- ]to[- ]date|current|complete)\b/i,
-       /\b(correct|update|amend|fix|rectify)\b.{0,60}\b(information|data|record|details)|\b(inaccurate|incorrect|out[- ]of[- ]date)/i],
+       /\b(correct|update|amend|fix|rectify)\b.{0,60}\b(information|data|record|details)|\b(inaccurate|incorrect|out[- ]of[- ]date)/i,
+       /\b(verify|confirm|double[- ]check)\b.{0,60}\b(information|data|records?|details)\b|\b(let us know|tell us|notify us|inform us)\b.{0,60}\bchange/i],
   fix:"Explain how you keep information accurate and how people can ask you to correct it."},
- {n:7,t:"Safeguards",q:"Does it describe how the information is protected?",
+ {n:7,no:"encrypt|protect|secure|safeguard|guarantee|restrict|notify",t:"Safeguards",q:"Does it describe how the information is protected?",
   sig:[/\b(safeguard|secur(e|ity)|protect(ed|ion)?)\b/i,
        /\b(encrypt|password|two[- ]factor|multi[- ]factor|2fa|access control|restricted access|firewall|locked|authori[sz]ed (personnel|staff|individuals|volunteers))/i,
        /\b(breach|incident|unauthori[sz]ed access|loss or theft)/i],
   fix:"Describe the physical, technical, and organizational protections, who has access, and what happens if there is a breach."},
- {n:8,t:"Openness",q:"Is the policy easy to find, current, and specific about what is held?",
+ {n:8,no:"update|publish|announce",t:"Openness",q:"Is the policy easy to find, current, and specific about what is held?",
   sig:[/\bprivacy (policy|statement|notice)\b/i,
        /\b(last (updated|revised|reviewed)|effective (date|as of)|changes? to this (policy|notice)|we may update)/i,
        /\b(types of|kinds of|categories of|what) (personal )?(information|data)/i],
   fix:"Publish the policy where people can find it, date it, say how changes are announced, and list the kinds of information you hold."},
- {n:9,t:"Individual access",q:"Can people see their own information, and how?",
+ {n:9,no:"provide|allow|offer|give|respond|access|see|view",t:"Individual access",q:"Can people see their own information, and how?",
   sig:[/\b(access|see|view|obtain|copy of)\b.{0,50}\b(your|their|own) (personal )?(information|data|records)|right to access|access request/i,
        /\b(request|ask).{0,60}\b(access|copy|see)\b/i,
        /\b(within|respond.{0,40}(within)?)\s+\d+\s+(business |calendar )?days|\b30 days\b/i],
   fix:"Explain how someone can request their information, how you verify who they are, and how quickly you will respond."},
- {n:10,t:"Challenging compliance",q:"Is there a way to complain, including to the regulator?",
+ {n:10,no:"accept|investigate|review|respond|handle|complain",t:"Challenging compliance",q:"Is there a way to complain, including to the regulator?",
   sig:[/\b(complain|complaint|concern|challenge|dispute)/i,
        /\b(privacy commissioner|priv\.gc\.ca|\bOPC\b)/i,
        /\b(investigat|review|respond to).{0,60}\b(complaint|concern)|\b(complaint|concern).{0,60}\b(investigat|review|respond)/i],
   fix:"Give a clear complaints process, promise to investigate and respond, and point people to the Privacy Commissioner of Canada."}
 ];
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function sentences(t){return t.replace(/\s+/g," ").split(/(?<=[.!?])\s+|\s*[\n•]\s*/).map(function(x){return x.trim();}).filter(Boolean);}
+function sentences(t){return t.split(/(?<=[.!?])\s+|\s*(?:\n\s*\n|\n(?=\s*[-*•\d])|•)\s*/).map(function(x){return x.replace(/\s+/g," ").trim();}).filter(Boolean);}
+// "We do not ask for consent" contains "consent" but says the opposite. "Not without your consent" is a promise, so it still counts.
+function denies(p,s){return new RegExp("\\b(not|never|cannot|no longer|unable to|don['’]t|won['’]t|can['’]t|doesn['’]t)\\s+(?:(?!until|unless|without|before|only|sell|share|rent)[\\w'’]+\\s+){0,3}("+p.no+")","i").test(s);}
 function analyze(text){
   var S=sentences(text);
   return P.map(function(p){
-    var hit=[],ev=[];
+    var hit=[],ev=[],no=S.filter(function(s){return denies(p,s)&&p.sig.some(function(re){return re.test(s);});});
     p.sig.forEach(function(re,i){
-      for(var k=0;k<S.length;k++){ if(re.test(S[k])){hit.push(i); if(ev.indexOf(S[k])<0 && ev.length<2) ev.push(S[k]); break;} }
+      for(var k=0;k<S.length;k++){ if(re.test(S[k])&&no.indexOf(S[k])<0){hit.push(i); if(ev.indexOf(S[k])<0 && ev.length<2) ev.push(S[k]); break;} }
     });
     var status = hit.length>=2 ? "ok" : hit.length===1 ? "part" : "miss";
-    return {p:p,status:status,hits:hit.length,ev:ev};
+    return {p:p,status:status,hits:hit.length,ev:ev,no:no.slice(0,2)};
   });
 }
 var LBL={ok:"Met",part:"Partly",miss:"Not found"};
@@ -155,6 +158,7 @@ function render(res){
     h+='<div class="row"><span class="n">'+r.p.n+'</span><div><h3>'+esc(r.p.t)+'</h3><p class="ask">'+esc(r.p.q)+'</p></div><span class="pill '+r.status+'">'+LBL[r.status]+'</span><div class="detail">';
     if(r.ev.length){ r.ev.forEach(function(e){h+='<q>'+esc(e.length>260?e.slice(0,257)+"...":e)+'</q>';}); }
     else h+='<span style="color:var(--ink2)">No matching wording found.</span>';
+    r.no.forEach(function(e){h+='<p class="fix"><b>Says the opposite, so not counted:</b> '+esc(e.length>260?e.slice(0,257)+"...":e)+'</p>';});
     if(r.status!=="ok") h+='<p class="fix"><b>To add:</b> '+esc(r.p.fix)+'</p>';
     h+='</div></div>';
   });

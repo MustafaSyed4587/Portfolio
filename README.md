@@ -6,7 +6,7 @@ Static site, no build step. Open index.html.
 - pages.css: shared look for the project and game pages
 - tool.css: layout for the three business tools
 - js/: the logic behind the three business tools, with no libraries
-- tests/: their tests. Run them with: node --test tests/*.test.js
+- tests/: tests for those tools and for the PIPEDA, AI policy and CHIP-8 pages. Run them with: node --test tests/*.test.js
 - checks/: Python checks. cases.js and check.py compare the subnet, business case and CVSS calculators with separate Python code. ttc.py recalculates the TTC numbers from the City file
 - img/: images
 
