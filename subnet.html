@@ -9,7 +9,7 @@ html body{margin:0;padding-top:56px!important}
 #sb .sbt{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1}
 #sb .sbt::-webkit-scrollbar{display:none}
 #sb .sbt a[aria-current=page]{color:#FFFFFF;border-bottom-color:#FFFFFF;border-radius:0}
-</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html" aria-current="page">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
+</style></head><body><div id="sb" role="navigation" aria-label="Site"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="group" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html" aria-current="page">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
@@ -47,8 +47,8 @@ footer{margin-top:36px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
 @media(max-width:560px){dl.res{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="pages.css">
-<div class="wrap">
-<header>
+<div class="wrap" role="main">
+<header role="none">
   <p class="label">IT fundamentals · Networking · IPv4</p>
   <h1>Subnet Calculator and Trainer</h1>
   <p class="sub">Type an IPv4 address with a prefix length to see its network, broadcast, host range, and binary breakdown. Then practice the same maths with randomized questions and step-by-step explanations.</p>
@@ -74,7 +74,7 @@ footer{margin-top:36px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
     <div class="tally"><span id="t1">Correct: 0</span><span id="t2">Attempted: 0</span><span id="t3">Streak: 0</span></div>
   </div>
 </section>
-<footer>Runs entirely in your browser. Usable host counts follow the usual rule (2^host bits minus 2), with /31 and /32 handled as special cases.</footer>
+<footer role="none">Runs entirely in your browser. Usable host counts follow the usual rule (2^host bits minus 2), with /31 and /32 handled as special cases.</footer>
 </div>
 <script>
 function toInt(a){return ((a[0]<<24)>>>0)+(a[1]<<16)+(a[2]<<8)+a[3];}

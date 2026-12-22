@@ -9,7 +9,7 @@ html body{margin:0;padding-top:56px!important}
 #sb .sbt{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1}
 #sb .sbt::-webkit-scrollbar{display:none}
 #sb .sbt a[aria-current=page]{color:#FFFFFF;border-bottom-color:#FFFFFF;border-radius:0}
-</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html" aria-current="page">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
+</style></head><body><div id="sb" role="navigation" aria-label="Site"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="group" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html" aria-current="page">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
@@ -60,8 +60,8 @@ footer { margin-top:40px; font-family:var(--f-mono); font-size:.76rem; color:var
 @media (max-width:520px){ .row{grid-template-columns:32px minmax(0,1fr);} .row .pill{grid-column:2;justify-self:start;} .detail{grid-column:2;} }
 </style>
 <link rel="stylesheet" href="pages.css">
-<div class="wrap">
-<header>
+<div class="wrap" role="main">
+<header role="none">
   <p class="label">Privacy · Compliance · Canada</p>
   <h1>PIPEDA Policy Checker</h1>
   <p class="sub">Paste a privacy policy. The checker screens it against the 10 fair information principles in Canada's private-sector privacy law, PIPEDA, shows the wording it found for each, and lists what is missing.</p>
@@ -78,7 +78,7 @@ footer { margin-top:40px; font-family:var(--f-mono); font-size:.76rem; color:var
   <span class="count" id="count">0 words</span>
 </div>
 <div id="out" aria-live="polite"><p class="empty">Results will appear here.</p></div>
-<footer>Principles from Schedule 1 of PIPEDA, as summarized by the Office of the Privacy Commissioner of Canada. Sample policies are invented.</footer>
+<footer role="none">Principles from Schedule 1 of PIPEDA, as summarized by the Office of the Privacy Commissioner of Canada. Sample policies are invented.</footer>
 </div>
 <script>
 var P = [

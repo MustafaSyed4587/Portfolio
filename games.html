@@ -548,7 +548,7 @@ html body{margin:0;padding-top:56px!important}
 #sb .sbt{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1}
 #sb .sbt::-webkit-scrollbar{display:none}
 #sb .sbt a[aria-current=page]{color:#FFFFFF;border-bottom-color:#FFFFFF;border-radius:0}
-</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html" aria-current="page">Game Dev</a></div></div><div class="wrap">
+</style></head><body><div id="sb" role="navigation" aria-label="Site"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="group" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html" aria-current="page">Game Dev</a></div></div><div class="wrap" role="main">
   <header style="padding-block:40px 28px"><p class="label">Mustafa Syed · Portfolio</p>
     <h1>Game Development</h1>
     <p class="sub" style="font-size:1.15rem;max-width:60ch;margin-top:14px;color:var(--ink2)">Playable projects where I practise logic, systems and performance: an emulator and two zombie-survival games, in 2D and 3D.</p>
@@ -557,9 +557,9 @@ html body{margin:0;padding-top:56px!important}
     <article class="project" data-cat="it">
       <div>
         <p class="fileno">Project 10 · Systems programming</p>
-        <h3>CHIP-8 Emulator</h3>
+        <h3 aria-level="2">CHIP-8 Emulator</h3>
         <p class="tags">JavaScript · Emulation · Assembly · Systems programming</p>
-        <p class="lede">A working emulator of the classic CHIP-8 virtual computer, built from scratch in JavaScript and running games I wrote myself, with a live view of the processor.</p>
+        <p class="lede">A working emulator of the classic CHIP-8 virtual computer, built from scratch in JavaScript and running original games, with a live view of the processor.</p>
         <ul>
           <li><strong>Implemented</strong> the full instruction set: registers, stack, timers, XOR sprite drawing with collision detection, keypad input, and sound.</li>
           <li><strong>Wrote</strong> a small assembler in Python and hand-coded three programs, including a playable paddle game, so nothing depends on copyrighted ROMs.</li>
@@ -577,9 +577,9 @@ html body{margin:0;padding-top:56px!important}
     <article class="project" data-cat="it">
       <div>
         <p class="fileno">Project 11 · Game development</p>
-        <h3>Undead Siege</h3>
+        <h3 aria-level="2">Undead Siege</h3>
         <p class="tags">JavaScript · Canvas 2D · Game logic · Web Audio</p>
-        <p class="lede">A top-down wave-survival shooter I built from scratch: board up the windows, earn points, buy weapons off the walls, and hold out as long as you can.</p>
+        <p class="lede">A top-down wave-survival shooter built from scratch: board up the windows, earn points, buy weapons off the walls, and hold out as long as you can.</p>
         <ul>
           <li><strong>Built</strong> the game loop, collision detection, zombie behaviour (tear boards, climb in, chase), wave scaling and a points economy in plain JavaScript.</li>
           <li><strong>Generated</strong> every graphic and sound in code, with touch controls for phones, so there are no copyrighted assets.</li>
@@ -597,7 +597,7 @@ html body{margin:0;padding-top:56px!important}
     <article class="project" data-cat="it">
       <div>
         <p class="fileno">Project 12 · 3D game development</p>
-        <h3>Undead Siege 2</h3>
+        <h3 aria-level="2">Undead Siege 2</h3>
         <p class="tags">JavaScript · three.js · 3D graphics · Web Audio</p>
         <p class="lede">The sequel, rebuilt as a first-person 3D shooter: hold a house against waves of zombies, repair the windows, buy weapons off the walls, and survive.</p>
         <ul>
@@ -615,7 +615,7 @@ html body{margin:0;padding-top:56px!important}
       </div>
     </article>
   </section>
-  <footer>All games are original work with no copyrighted assets, and are not affiliated with any commercial title.</footer>
+  <footer role="none">All games are original work with no copyrighted assets, and are not affiliated with any commercial title.</footer>
 </div>
 <nav class="onward" aria-label="Next project"><a href="ttc.html"><span>Next project</span>TTC Delays</a></nav>
 <script>{const a=document.querySelector('#sb [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40}</script>

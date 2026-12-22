@@ -9,7 +9,7 @@ html body{margin:0;padding-top:56px!important}
 #sb .sbt{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1}
 #sb .sbt::-webkit-scrollbar{display:none}
 #sb .sbt a[aria-current=page]{color:#FFFFFF;border-bottom-color:#FFFFFF;border-radius:0}
-</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="games.html">Game Dev</a><a href="chip8.html">CHIP-8</a><a href="siege.html">Undead Siege</a><a href="siege2.html" aria-current="page">Undead Siege 2</a></div></div>
+</style></head><body><div id="sb" role="navigation" aria-label="Site"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="group" aria-label="Projects"><a href="games.html">Game Dev</a><a href="chip8.html">CHIP-8</a><a href="siege.html">Undead Siege</a><a href="siege2.html" aria-current="page">Undead Siege 2</a></div></div>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,8 +47,8 @@ footer{margin-top:28px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
 @media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="pages.css">
-<div class="wrap">
-<header>
+<div class="wrap" role="main">
+<header role="none">
   <p class="label">Game development · 3D first person · JavaScript · three.js</p>
   <h1>Undead Siege 2</h1>
   <p class="sub">The same siege, from behind the gun. Hold a house against waves of the dead in first person: repair the windows, buy weapons off the walls, and survive as many rounds as you can. All models, textures and sound are built in code.</p>
@@ -69,7 +69,7 @@ footer{margin-top:28px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
   <div><h3>How to survive</h3><p>Zombies tear the boards off the four windows to get in. Repair with E for points. Headshots do double damage. Spend points on wall weapons and the mystery crate. Every sixth wave brings fast hounds.</p></div>
   <div><h3>How it is built</h3><p>A real 3D scene in three.js: lit rooms, fog, ray-cast shooting with headshots, zombies modelled from boxes and animated in code, and procedural sound. No images, no models, no copyrighted assets.</p></div>
 </section>
-<footer>An original game in the wave-survival genre. Not affiliated with any commercial title.</footer>
+<footer role="none">An original game in the wave-survival genre. Not affiliated with any commercial title.</footer>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous"></script>
 <script>

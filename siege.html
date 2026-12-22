@@ -9,7 +9,7 @@ html body{margin:0;padding-top:56px!important}
 #sb .sbt{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1}
 #sb .sbt::-webkit-scrollbar{display:none}
 #sb .sbt a[aria-current=page]{color:#FFFFFF;border-bottom-color:#FFFFFF;border-radius:0}
-</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="games.html">Game Dev</a><a href="chip8.html">CHIP-8</a><a href="siege.html" aria-current="page">Undead Siege</a><a href="siege2.html">Undead Siege 2</a></div></div>
+</style></head><body><div id="sb" role="navigation" aria-label="Site"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="group" aria-label="Projects"><a href="games.html">Game Dev</a><a href="chip8.html">CHIP-8</a><a href="siege.html" aria-current="page">Undead Siege</a><a href="siege2.html">Undead Siege 2</a></div></div>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
@@ -46,8 +46,8 @@ footer{margin-top:28px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
 @media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="pages.css">
-<div class="wrap">
-<header>
+<div class="wrap" role="main">
+<header role="none">
   <p class="label">Game development · Canvas 2D · JavaScript</p>
   <h1>Undead Siege</h1>
   <p class="sub">A top-down wave survival shooter. Board up the windows, earn points, buy better weapons off the walls, and hold out as long as you can. Everything, from the art to the sound effects, is drawn and generated in code.</p>
@@ -63,7 +63,7 @@ footer{margin-top:28px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
   <div><h3>How to survive</h3><p>Zombies tear the boards off the windows to get in. Repair a window with E for points. Spend points on wall weapons and the mystery crate. Drops: one-shot kills, double points, full ammo, and a blast that clears the room.</p></div>
   <div><h3>How it is built</h3><p>One file of plain JavaScript: a game loop, circle collisions, a wave spawner that scales health and speed, and procedural sound. No game engine, no images, no copyrighted assets.</p></div>
 </section>
-<footer>An original game in the wave-survival genre. Not affiliated with any commercial title.</footer>
+<footer role="none">An original game in the wave-survival genre. Not affiliated with any commercial title.</footer>
 </div>
 <script>
 var W=960,H=600,RX0=120,RX1=840,RY0=90,RY1=510;

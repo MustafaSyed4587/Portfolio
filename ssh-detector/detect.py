@@ -59,7 +59,7 @@ def detect(events):
         fast = busiest(failures, FIVE_MINUTES)
         if len(fast) >= 10:
             add("High", "Brute force", "T1110",
-                f"{len(fast)} failed logins within 5 minutes; {usernames(fast)} account(s) targeted")
+                f"{len(fast)} failed logins within 5 minutes; {usernames(fast)} account{'s' * (usernames(fast) > 1)} targeted")
 
         # Rule 2: 5 or more usernames in an hour.
         spray = busiest(failures, HOUR, usernames)
