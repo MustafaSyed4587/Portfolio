@@ -9,7 +9,7 @@ html body{margin:0;padding-top:56px!important}
 #sb .sbt{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1}
 #sb .sbt::-webkit-scrollbar{display:none}
 #sb .sbt a[aria-current=page]{color:#FFFFFF;border-bottom-color:#FFFFFF;border-radius:0}
-</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="games.html">Game Dev</a><a href="chip8.html" aria-current="page">CHIP-8</a><a href="siege.html">Undead Siege</a><a href="siege2.html">Undead Siege 2</a></div></div>
+</style></head><body><div id="sb" role="navigation" aria-label="Site"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="group" aria-label="Projects"><a href="games.html">Game Dev</a><a href="chip8.html" aria-current="page">CHIP-8</a><a href="siege.html">Undead Siege</a><a href="siege2.html">Undead Siege 2</a></div></div>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
@@ -54,8 +54,8 @@ footer{margin-top:30px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 </style>
 <link rel="stylesheet" href="pages.css">
-<div class="wrap">
-<header>
+<div class="wrap" role="main">
+<header role="none">
   <p class="label">Systems programming · Emulation · JavaScript</p>
   <h1>CHIP-8 Emulator</h1>
   <p class="sub">A working emulator of the 1970s CHIP-8 virtual computer, built from scratch in JavaScript. It runs three original games and demos, and lets you watch the processor work: live registers and a running disassembly.</p>
@@ -79,20 +79,20 @@ footer{margin-top:30px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
     <div class="pad" id="pad" aria-label="CHIP-8 keypad"></div>
   </div>
   <div>
-    <div class="panel"><h3>Processor</h3>
+    <div class="panel"><h3 aria-level="2">Processor</h3>
       <div class="regs" id="regs"></div>
       <div class="sp" id="sp"></div>
     </div>
-    <div class="panel"><h3>Last instructions</h3><ol class="dis" id="dis"></ol></div>
+    <div class="panel"><h3 aria-level="2">Last instructions</h3><ol class="dis" id="dis"></ol></div>
   </div>
 </div>
 
 <section class="how">
-  <div><h3>The processor</h3><p>Sixteen 8-bit registers, a 16-bit index register, a stack, and two 60 Hz timers. Each step fetches two bytes, decodes the opcode, and runs it.</p></div>
-  <div><h3>The screen</h3><p>Sprites are drawn with XOR, so drawing the same sprite twice erases it. A pixel turned off sets a collision flag. Rally uses that flag to detect a hit on the paddle.</p></div>
-  <div><h3>Original programs</h3><p>Each program was written for this project and built with a small assembler in Python. Nothing here comes from a commercial game.</p></div>
+  <div><h3 aria-level="2">The processor</h3><p>Sixteen 8-bit registers, a 16-bit index register, a stack, and two 60 Hz timers. Each step fetches two bytes, decodes the opcode, and runs it.</p></div>
+  <div><h3 aria-level="2">The screen</h3><p>Sprites are drawn with XOR, so drawing the same sprite twice erases it. A pixel turned off sets a collision flag. Rally uses that flag to detect a hit on the paddle.</p></div>
+  <div><h3 aria-level="2">Original programs</h3><p>Each program was written for this project and built with a small assembler in Python. Nothing here comes from a commercial game.</p></div>
 </section>
-<footer>Keyboard layout: 1 2 3 4 / Q W E R / A S D F / Z X C V map to the CHIP-8 keypad 1 2 3 C / 4 5 6 D / 7 8 9 E / A 0 B F. Quirk settings change how a few instructions behave, because historical interpreters disagreed.</footer>
+<footer role="none">Keyboard layout: 1 2 3 4 / Q W E R / A S D F / Z X C V map to the CHIP-8 keypad 1 2 3 C / 4 5 6 D / 7 8 9 E / A 0 B F. Quirk settings change how a few instructions behave, because historical interpreters disagreed.</footer>
 </div>
 <script>
 var ROMS={"rally": "AOBlAGQMYBRhCmICYwJoAmkcagGiothIoqrQEotAZgHmoXv+ZgTmoXsCO/4SMGsAOxoSNmsYjACMJI0QjTQ9ABJEYwI9HhJKY/48PhJQYv48ABJWEpSiqtASoqLYSISw2EiAwIHQoqrQEofwZgiGBYfyNwESiGIC9SnZpTUJdQH1KdmlZgP2GGYB9hX2BzYAEowSHGYe9hj2FfcHNwASmhIAwMDAwMDAwMDAwA==", "keys": "8AoA4PApYRxiDdElYwjzGOChEhASAA==", "logo": "AOBgFmEKohLQGGAiohrQGBIQgsaqkoKCgoJ8gIB8AgKCfA=="};

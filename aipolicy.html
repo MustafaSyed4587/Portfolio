@@ -9,7 +9,7 @@ html body{margin:0;padding-top:56px!important}
 #sb .sbt{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1}
 #sb .sbt::-webkit-scrollbar{display:none}
 #sb .sbt a[aria-current=page]{color:#FFFFFF;border-bottom-color:#FFFFFF;border-radius:0}
-</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html" aria-current="page">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
+</style></head><body><div id="sb" role="navigation" aria-label="Site"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="group" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html" aria-current="page">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
@@ -50,8 +50,8 @@ pre.policy{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface)
 footer{margin-top:36px;font-family:var(--f-mono);font-size:.76rem;color:var(--ink2)}footer a{color:var(--accent)}
 </style>
 <link rel="stylesheet" href="pages.css">
-<div class="wrap">
-<header>
+<div class="wrap" role="main">
+<header role="none">
   <p class="label">AI governance · Privacy · Canada</p>
   <h1>AI Use Policy Builder</h1>
   <p class="sub">Answer nine questions about how a small organization uses AI tools. You get a risk rating, the gaps behind it, and a draft AI use policy, organized around the nine principles Canada's privacy regulators set out for generative AI.</p>
@@ -60,7 +60,7 @@ footer{margin-top:36px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
 <form id="f"></form>
 <div class="bar"><button class="solid" id="go" type="button">Build my policy</button><button id="reset" type="button">Reset</button></div>
 <div id="out" aria-live="polite"></div>
-<footer>Based on the <a href="https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/" rel="noopener">Principles for responsible, trustworthy and privacy-protective generative AI technologies</a> from the Office of the Privacy Commissioner of Canada and provincial counterparts. The scoring rules are my own judgment.</footer>
+<footer role="none">Based on the <a href="https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/" rel="noopener">Principles for responsible, trustworthy and privacy-protective generative AI technologies</a> from the Office of the Privacy Commissioner of Canada and provincial counterparts. The scoring rules are my own judgment.</footer>
 </div>
 <script>
 /* risk: 0 low, 1 medium, 2 high. p = principle(s) concerned */
