@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bank Reconciliation Tool - Mustafa Syed</title>
+<meta name="description" content="Match a bank statement to a ledger, review the exceptions, and reconcile the difference to zero.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="tool.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html" aria-current="page">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
+<main class="wrap">
+<style>
+.load{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:20px}
+.load label{font-size:.95rem}.load input{display:block;width:100%;margin-top:8px;color:var(--ink2);font:inherit;font-size:.92rem}
+.load input::file-selector-button{font:550 .92rem var(--sans);height:44px;padding:0 16px;margin-right:12px;border:0;border-radius:99px;background:#ffffff1c;color:#f5f5f7;cursor:pointer}
+.work{display:grid;grid-template-columns:7fr 5fr;gap:18px;align-items:start}
+.item{display:grid;gap:16px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.side{border-radius:18px;background:#ffffff0b;padding:16px;min-height:112px}.side>span{color:var(--ink2);font-size:.9rem}
+.line{display:flex;justify-content:space-between;gap:14px;margin-top:8px;line-height:1.35}.line b{font-weight:600;white-space:nowrap;flex:none}.line small{display:block;color:var(--ink2);font-size:.86rem}
+.why{font-size:1.2rem;font-weight:550;letter-spacing:-.02em;line-height:1.3}
+.bal div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);font-size:.97rem}.bal div:first-child{border:0}
+.bal span:last-child{flex:none}.bal .t{font-weight:600}.gap{margin-top:16px;padding:18px;border-radius:20px;background:#ffffff0f;transition:background-color .5s,color .5s}.gap b{display:block;font-size:2.2rem;letter-spacing:-.045em;line-height:1.1;font-weight:600}
+.gap.ok{background:#f5f5f7;color:#000}
+.bar{height:6px;border-radius:9px;background:#ffffff1c;overflow:clip;margin:14px 0 20px}.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#log li{list-style:none;display:flex;gap:16px;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+#msg{margin-top:14px}
+@media(hover:none){.keys{display:none}}
+@media(max-width:900px){.work{grid-template-columns:1fr}.load{grid-template-columns:1fr}}
+@media(max-width:560px){.pair{grid-template-columns:1fr}.side{min-height:0}#log li{flex-direction:column;gap:2px}}
+</style>
+<header>
+ <p class="eyebrow">Finance operations · Record matching · JavaScript</p>
+ <h1>Bank Reconciliation Tool</h1>
+ <p class="sub">Every month, someone checks that the company's books agree with its bank statement. This tool matches what it can prove, suggests what it can't, and leaves the final call to a person until the difference is zero.</p>
+</header>
+<div class="panel">
+ <h2>Start with the sample month, or your own files</h2>
+ <p class="cap">The sample is a made-up café in November 2026 with real-world problems planted in it. Your own files are read in this browser and never uploaded.</p>
+ <div class="load">
+  <label>Bank statement (CSV)<input type="file" id="fb" accept=".csv,text/csv"></label>
+  <label>Ledger (CSV)<input type="file" id="fl" accept=".csv,text/csv"></label>
+  <div class="row"><button class="btn solid" id="run" type="button" disabled>Match my files</button><button class="btn" id="new" type="button">New sample</button></div>
+ </div>
+ <div class="row" style="margin-top:16px"><label for="days" style="font-size:.95rem">Allow up to</label><div class="seg" id="days" role="group" aria-label="Days allowed between bank and ledger dates"><button type="button" data-d="3" aria-pressed="false">3 days</button><button type="button" data-d="5" aria-pressed="true">5 days</button><button type="button" data-d="10" aria-pressed="false">10 days</button></div><span class="dim" style="font-size:.95rem">between the bank date and the ledger date</span></div>
+ <p id="msg" class="dim" role="status"></p>
+</div>
+<section><div class="kpis" id="kpis"></div></section>
+<section class="work">
+ <div class="panel"><div class="row" style="justify-content:space-between"><h2 id="qh">To review</h2><button class="btn" id="undo" type="button">Undo</button></div><div class="bar"><i id="prog"></i></div><div id="item" class="item"></div></div>
+ <div class="panel"><h2>Reconciliation</h2><div class="bal" id="bal" style="margin-top:12px"></div><div class="gap" id="gap" role="status"></div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="x1" type="button">Export matches</button><button class="btn" id="x2" type="button">Export adjusting entries</button></div></div>
+</section>
+<section><h2>Decision log</h2><p class="cap">Every match and decision, with the reason, so someone else can check the work.</p><ul id="log" style="margin-top:18px"></ul>
+ <details style="margin-top:18px"><summary style="cursor:pointer;min-height:44px;padding:10px 0">Show the automatic matches</summary><div class="scroll"><table id="auto"></table></div></details></section>
+<section>
+ <div class="about">
+  <div><h3>How it decides</h3><p>It works from strong evidence to weak. The same amount with a shared reference or a similar name is matched automatically. So are one day's sales, if they are the only set that adds up to a deposit. Anything weaker, such as two swapped digits, becomes a suggestion with a reason.</p></div>
+  <div><h3>What I had to work out</h3><p>Money is stored in whole cents, because decimals drift. Swapped digits always leave a gap that divides by 9, so that is how the tool spots them. If two sets of entries fit a deposit, it says so instead of guessing.</p></div>
+  <div><h3>What it can't do</h3><p>It handles one account in one currency, and up to six entries in a batch. The sample is generated, so real statements will be messier. It suggests entries but does not replace an accountant's judgment.</p></div>
+ </div>
+ <div class="scroll"><table class="tests"><tr><th>Test</th><th>Result</th></tr><tr><td>Automatic matches across 300 generated months</td><td>18,893 made, 0 wrong</td></tr><tr><td>Planted answers either matched or suggested</td><td>22,796 of 22,800</td></tr><tr><td>Difference after every item is resolved</td><td>$0.00 in all 300 months</td></tr></table></div>
+ <p class="cap">These months come from the same generator I built the rules against, so real files would score lower. <a href="tests/reconcile.test.js" style="color:var(--ink)">Read the tests</a></p>
+</section>
+<footer>A learning project with invented data. Not accounting advice.</footer>
+<script src="js/reconcile.js"></script>
+<script>
+{
+const R=Reconcile,$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),money=c=>(c<0?'−':'')+'$'+(Math.abs(c)/100).toLocaleString('en-CA',{minimumFractionDigits:2});
+const when=d=>new Date(d*864e5).toLocaleDateString('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});
+const SAY={accept:'Same transaction',reject:'Not a match, now reviewed line by line',reverse:'Removed from the ledger',outstanding:'Not cleared yet',record:'Recorded in the ledger',query:'Query with the bank'};
+let D,res,done=[],days=5,seed=11,files={};
+function begin(d,note){D=d;res=R.reconcile(d.bank,d.ledger,{days});done=[];$('#msg').textContent=note;draw()}
+const open=()=>res.review.filter(r=>r.status===null);
+const lines=(a,none)=>a.length?a.map(x=>`<div class="line"><div>${esc(x.text)}<small>${when(x.date)}${x.ref?' · '+esc(x.ref):''}</small></div><b>${money(x.amt)}</b></div>`).join('')+(a.length>1?`<div class="line"><div class="dim">Total</div><b>${money(R.total(a))}</b></div>`:''):`<p class="dim" style="margin-top:8px">${none}</p>`;
+function draw(focus){
+ const s=R.statement(res,D.bank,D.ledger,D.openBank,D.openLedger),q=open(),n=D.bank.length+D.ledger.length,auto=res.matched.reduce((t,m)=>t+m.bank.length+m.ledger.length,0);
+ $('#kpis').innerHTML=[[n,'lines read from both files'],[Math.round(auto/n*100)+'%','of lines matched automatically'],[q.length,'items left for a person'],[money(s.diff),'still unexplained']].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join('');
+ $('#prog').style.width=(res.review.length?done.length/res.review.length*100:100)+'%';$('#undo').disabled=!done.length;
+ $('#qh').textContent=q.length?`To review (${done.length+1} of ${res.review.length})`:'All reviewed';
+ const it=q[0],box=$('#item');
+ if(it){box.innerHTML=`<p class="why" tabindex="-1">${it.why}</p><div class="pair"><div class="side"><span>Bank statement</span>${lines(it.bank,'Nothing here')}</div><div class="side"><span>Ledger</span>${lines(it.ledger,'Nothing here')}</div></div><div class="row">${R.CHOICES[it.kind].map(([k,t],i)=>`<button class="btn${i?'':' solid'}" type="button" data-k="${k}">${t}</button>`).join('')}</div>${done.length?'':'<p class="cap">The highlighted button is the most likely answer.<span class="keys"> Press 1 or 2 to go faster.</span></p>'}`;}
+ else box.innerHTML=`<p class="why" tabindex="-1">${s.done?'The books agree with the bank.':'Everything has been looked at, but the balances still differ.'}</p><p class="dim">${s.done?'Export the adjusting entries to post them in the ledger.':'Check the opening balances, or undo to change a decision.'}</p>`;
+ if(focus)box.querySelector('.why').focus({preventScroll:true});
+ const row=(a,b,t)=>`<div${t?' class="t"':''}><span>${a}</span><span>${money(b)}</span></div>`;
+ $('#bal').innerHTML=row('Balance on the bank statement',s.bank)+row('Not cleared yet',s.outstanding)+(s.query?row('Queried with the bank',s.query):'')+row('Adjusted bank balance',s.adjBank,1)+row('Balance in the ledger',s.ledger)+row('Recorded from the bank',s.recorded)+row('Corrections',s.corrected+s.reversed)+row('Adjusted ledger balance',s.adjLedger,1);
+ $('#gap').className='gap'+(s.done?' ok':'');$('#gap').innerHTML=`<b>${money(s.diff)}</b>${s.done?'Reconciled':s.open?s.open+(s.open===1?' item':' items')+' still open':'Difference to explain'}`;
+ $('#log').innerHTML=(done.length?done.slice().reverse().map(r=>`<li><span>${esc([...r.bank,...r.ledger].map(x=>x.text)[0])}, ${money(R.total(r.bank.length?r.bank:r.ledger))}</span><span class="dim">${SAY[r.status]}. ${r.why}</span></li>`).join(''):'<li class="dim">No decisions yet.</li>');
+ $('#auto').innerHTML='<tr><th>Date</th><th>Bank</th><th>Ledger</th><th>Reason</th><th class="n">Amount</th></tr>'+res.matched.map(m=>`<tr><td>${when(m.bank[0].date)}</td><td>${esc(m.bank[0].text)}</td><td>${esc(m.ledger.map(x=>x.text).join(', '))}</td><td>${m.why}</td><td class="n">${money(m.bank[0].amt)}</td></tr>`).join('');
+}
+const decide=k=>{const it=open()[0];if(!it)return;it.status=k;done.push(it);if(k==='reject')res.review.push(...res.split(it));draw(true)};
+$('#item').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)decide(b.dataset.k)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const it=open()[0];if(it&&(e.key==='1'||e.key==='2'))decide(R.CHOICES[it.kind][e.key-1][0])});
+$('#undo').addEventListener('click',()=>{const it=done.pop();if(!it)return;it.status=null;res.review=res.review.filter(r=>r.parent!==it);res.review.splice(res.review.indexOf(it),1);res.review.unshift(it);draw(true)});
+const sample=()=>begin(R.sample(seed),'Showing sample month '+seed+'. Each sample has different amounts and the same kinds of problems.');
+$('#new').addEventListener('click',()=>{seed=1+Math.floor(Math.random()*9999);files={};$('#fb').value=$('#fl').value='';$('#run').disabled=true;sample()});
+for(const [id,k] of [['#fb','bank'],['#fl','ledger']])$(id).addEventListener('change',e=>{files[k]=e.target.files[0];$('#run').disabled=!(files.bank&&files.ledger)});
+$('#run').addEventListener('click',async()=>{
+ try{
+  if(files.bank.size+files.ledger.size>4e6)throw Error('These files are too large for this tool. Try one month at a time, up to 4 MB in total.');
+  const b=R.readTable(await files.bank.text(),'b'),l=R.readTable(await files.ledger.text(),'l');if(!b.items.length||!l.items.length)throw Error('I could not read any transactions. Check the date and amount columns.');
+  if(b.items.length>3000||l.items.length>3000)throw Error('That is more than 3,000 lines in one file. Try one month at a time.');
+  const skip=[...b.skipped.map(x=>'bank line '+x.line+' ('+x.why+')'),...l.skipped.map(x=>'ledger line '+x.line+' ('+x.why+')')];
+  begin({bank:b.items,ledger:l.items,openBank:0,openLedger:0},'Lines read: '+b.items.length+' from the bank and '+l.items.length+' from the ledger, with opening balances set to zero. Dates were read as '+(b.dayFirst||l.dayFirst?'day first':'month first or year first')+'.'+(skip.length?' Skipped '+skip.length+': '+skip.slice(0,4).join(', ')+(skip.length>4?' and more':'')+'.':''));
+ }catch(x){$('#msg').textContent=x.message}
+});
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;days=+b.dataset.d;document.querySelectorAll('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));begin(D,'Matched again, allowing '+days+' days. Earlier decisions were cleared.')});
+const save=(name,rows)=>{const u=URL.createObjectURL(new Blob(['\uFEFF'+R.toCSV(rows)],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)},cash=c=>(c/100).toFixed(2),txt=a=>a.map(x=>x.text).join('; ');
+$('#x1').addEventListener('click',()=>save('matches.csv',[['Status','Reason','Bank date','Bank description','Bank amount','Ledger date','Ledger description','Ledger amount'],...[...res.matched.map(m=>({...m,status:'auto'})),...res.review].map(m=>[m.status==='auto'?'Matched automatically':m.status?SAY[m.status]:'Open',m.why,m.bank[0]?R.iso(m.bank[0].date):'',txt(m.bank),m.bank.length?cash(R.total(m.bank)):'',m.ledger[0]?R.iso(m.ledger[0].date):'',txt(m.ledger),m.ledger.length?cash(R.total(m.ledger)):''])]));
+$('#x2').addEventListener('click',()=>{const rows=res.review.filter(r=>['record','reverse'].includes(r.status)||(r.status==='accept'&&R.total(r.bank)!==R.total(r.ledger))).map(r=>[R.iso((r.bank[0]||r.ledger[0]).date),txt(r.bank.length?r.bank:r.ledger),cash(R.total(r.bank)-R.total(r.ledger)),r.why]);if(!rows.length){$('#msg').textContent='No adjusting entries yet. Review some items first.';return}save('adjusting-entries.csv',[['Date','Description','Change to cash','Reason'],...rows])});
+sample();
+}
+</script>
+</main>
+<nav class="onward" aria-label="Next project"><a href="pipeda.html"><span>Next project</span>PIPEDA</a></nav>
+<script>{const a=document.querySelector('#sb [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40}</script>
+</body>
+</html>

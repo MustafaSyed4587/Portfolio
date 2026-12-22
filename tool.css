@@ -1,0 +1,42 @@
+/* Layout for the three business tools. pages.css adds the shared look on top. */
+:root{--soft:#ffffff14;--mid:#6b6b72}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:400 17px/1.55 var(--sans);padding:0 20px 56px}
+#sb{position:fixed;z-index:50;display:flex;align-items:center}
+#sb a{color:#f5f5f7;text-decoration:none;white-space:nowrap}
+#sb .back{background:#fff;color:#000;flex:none}
+#sb .sbt{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.wrap{max-width:1180px;margin-inline:auto}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+header{padding:44px 0 34px;display:grid;gap:14px}
+.eyebrow{margin:0!important}
+.sub{color:var(--ink2);max-width:66ch;font-size:1.12rem}
+h2{font-size:clamp(1.55rem,3vw,2.1rem)}
+h3{font-size:1.1rem}
+.dim,.cap{color:var(--ink2)}.cap{font-size:.95rem;max-width:68ch;margin-top:6px}
+section{margin-top:clamp(48px,7vw,84px)}
+.panel{background:linear-gradient(160deg,#141416,#0d0d0e);box-shadow:inset 0 1px 0 #ffffff17,inset 0 0 0 .5px #ffffff14!important;padding:clamp(18px,2.4vw,28px)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kpi b{display:block;font-size:clamp(1.6rem,3.2vw,2.5rem);font-weight:600;letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--ink2);font-size:.92rem;line-height:1.4;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:0;background:#ffffff1c;color:var(--ink);cursor:pointer;text-decoration:none;box-shadow:inset 0 1px 0 #ffffff2e}
+.btn:hover{background:#ffffff2b}.btn.solid{background:#f5f5f7;color:#000;box-shadow:none}.btn.solid:hover{background:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.ask{display:grid;gap:4px;padding:11px 0;border-top:1px solid var(--line)}.ask:first-of-type{border:0}
+.ask label{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.ask output{font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:30px;margin:0;cursor:pointer}
+input[type=number]{width:100%;height:48px;margin-top:6px;padding:0 14px;border:1px solid #ffffff2e;background:#0006;color:inherit;font:inherit}
+.seg{display:flex;padding:4px;border-radius:99px;background:#1c1c1e;overflow-x:auto;scrollbar-width:none;max-width:100%;width:max-content}
+.seg button{flex:none;border:0;background:none;color:var(--ink2);padding:0 16px;cursor:pointer}.seg button[aria-pressed=true]{background:#f5f5f7;color:#000}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:11px 14px 11px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--ink2);font-weight:400;font-size:.9rem;white-space:nowrap}
+.n{text-align:right;padding-right:0;white-space:nowrap;font-variant-numeric:tabular-nums}th.n+th.n,td.n+td.n{padding-left:18px}
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.about p,.about li{color:var(--ink2);margin-top:8px;font-size:1rem}.about a{color:var(--ink)}
+.tests{margin-top:30px}.tests td:last-child{color:var(--ink2)}
+svg text{font:400 13px var(--sans);fill:#a1a1a6}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink2);font-size:.9rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:24px}.kpis{grid-template-columns:1fr 1fr}}

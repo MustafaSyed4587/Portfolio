@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mortgage Renewal Stress Test - Mustafa Syed</title>
+<meta name="description" content="Stress test Canadian mortgage renewals in 2027 and 2028 using real Bank of Canada rates.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="tool.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html" aria-current="page">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
+<main class="wrap">
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:18px;align-items:start}
+.right{display:grid;gap:18px}
+#dots{display:block;width:100%;height:340px;margin-top:14px}
+#bars{display:block;width:100%;height:auto;margin-top:14px}
+.heat{border-collapse:separate;border-spacing:5px;table-layout:fixed;min-width:520px}.heat th,.heat td{border:0;padding:0;text-align:center;vertical-align:middle}.heat th{height:36px}.heat th:first-child{width:128px;text-align:left}
+.heat button{width:100%;height:48px;min-height:0;border:0;border-radius:12px!important;cursor:pointer;font-weight:550}.heat [aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+.one{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.one label{font-size:.92rem;color:var(--ink2)}
+#oneout{margin-top:22px;font-size:1.25rem;line-height:1.45;letter-spacing:-.02em;max-width:52ch}
+#src{margin-top:12px;font-size:.92rem}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.one{grid-template-columns:1fr 1fr}}
+</style>
+<header>
+ <p class="eyebrow">Credit risk · Real Bank of Canada data · JavaScript</p>
+ <h1>Mortgage Renewal Stress Test</h1>
+ <p class="sub">Canadians who took five-year mortgages in 2022 and 2023 renew in 2027 and 2028. Some borrowed below 3% and will pay more. Others borrowed near 6% and may pay less. This tool shows who is stretched, when, and what a lender could do about it.</p>
+</header>
+<div class="stage">
+ <div class="panel" aria-label="Scenario"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">Scenario</h2><button class="btn" id="reset" type="button">Reset</button></div>
+  <div id="asks" style="margin-top:8px"></div>
+  <p style="margin:14px 0 8px;font-size:.95rem" id="actl">What the lender offers</p><div class="seg" id="act" role="group" aria-labelledby="actl"><button type="button" data-a="none" aria-pressed="true">As is</button><button type="button" data-a="extend" aria-pressed="false">30 years</button><button type="button" data-a="prepay" aria-pressed="false">Pay 10%</button></div>
+  <p class="cap" id="actcap"></p><p id="src" class="dim" role="status"></p></div>
+ <div class="right">
+  <div class="panel"><div class="kpis" id="kpis"></div></div>
+  <div class="panel"><h2>The payment change depends on when you borrowed</h2><p class="cap">Middle change in monthly payment, by renewal quarter. The smaller figure is the rate they paid before.</p><svg id="bars" viewBox="0 0 680 270" role="img" aria-label="Median change in monthly payment by renewal quarter"></svg></div>
+ </div>
+</div>
+<section class="panel"><h2>Every household after renewal</h2><p class="cap">Each dot is one of 1,200 simulated households. Height is the share of income that goes to housing and other debts after renewal. Above the 44% line, a new insured mortgage would normally be refused.</p><canvas id="dots" role="img" aria-label="Debt service ratio of each simulated household after renewal"></canvas><p id="who" class="dim" role="status" style="margin-top:10px;min-height:1.6em">Point at a dot to see that household.</p></section>
+<section class="panel"><h2>Rates or lost income: which matters more?</h2><p class="cap">Share of households above the 44% limit. Select a cell to load that scenario.</p><div class="scroll"><table class="heat" id="heat" style="margin-top:14px"></table></div><p id="heatsay" style="margin-top:14px;max-width:66ch"></p></section>
+<section class="panel"><h2>What each offer would do</h2><div class="scroll"><table id="cmp" style="margin-top:8px"></table></div><p class="cap">Extending lowers the payment now, but the borrower pays interest for longer. The last column shows that cost.</p></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2>Who to call first</h2><button class="btn" id="csv" type="button">Export all 1,200</button></div><p class="cap">The households furthest above the limit, sorted by share of income.</p><div class="scroll"><table id="top" style="margin-top:8px"></table></div></section>
+<section class="panel"><h2>Check one mortgage</h2><p class="cap">Nothing you type leaves this page.</p>
+ <div class="one"><label>Original amount ($)<input type="number" id="o-p" min="1000" max="10000000" step="1000" value="500000"></label><label>Old rate (%)<input type="number" id="o-r" min="0" max="25" step="0.01" value="2.61"></label><label>Repaid over (years)<input type="number" id="o-y" min="6" max="40" step="1" value="25"></label><label>New rate (%)<input type="number" id="o-n" min="0" max="25" step="0.01"></label></div>
+ <p id="oneout" role="status"></p></section>
+<section>
+ <div class="about">
+  <div><h3>What is real</h3><p>The average rates on new five-year mortgages by month, and the typical loan-to-income ratios by quarter, are published by the <a href="https://www.bankofcanada.ca/rates/banking-and-financial-statistics/" target="_blank" rel="noopener">Bank of Canada</a>. Today's renewal rate loads from its public data service.</p></div>
+  <div><h3>What is simulated</h3><p>The 1,200 households. Their loans follow the published ratios. Incomes, property costs and other debts are my assumptions. Everyone had to pass the federal qualifying rate when they borrowed, just as real applicants do.</p></div>
+  <div><h3>What it can't show</h3><p>It covers five-year fixed mortgages only and ignores savings, home prices and people who already sold. A bank would use its own customer records. This is a way to think about the risk, not a forecast.</p></div>
+ </div>
+ <div class="scroll"><table class="tests"><tr><th>Test</th><th>Result</th></tr><tr><td>Payments against a month-by-month schedule</td><td>Within one cent, using Canadian semi-annual compounding</td></tr><tr><td>Simulated loan-to-income ratios against the published medians</td><td>Within 12% in all 16 groups, within 3% for insured</td></tr><tr><td>Simulated payment-to-income against the published medians</td><td>Within 2.5 points in all 16 groups</td></tr></table></div>
+ <p class="cap"><a href="tests/renewal.test.js" style="color:var(--ink)">Read the tests</a></p>
+</section>
+<footer>Rates: Bank of Canada, series V122667780 and V122667786. Ratios: Bank of Canada indicators of financial vulnerabilities. A learning project, not financial advice.</footer>
+<script src="js/renewal.js"></script>
+<script>
+{
+const M=Renewal,$=s=>document.querySelector(s),pc=(x,d=0)=>(x*100).toFixed(d)+'%',cash=x=>(x<0?'−':'')+'$'+Math.abs(Math.round(x)).toLocaleString('en-CA'),big=x=>'$'+(x/1e6).toFixed(1)+'M';
+const START={shift:0,income:2.5,loss:5,costs:2.5,action:'none',prepay:10},book=M.portfolio();let S={...START,base:{ins:M.LATEST.ins,un:M.LATEST.un}},R;
+const pts=x=>x===0?'Today':(x>0?'+':'−')+Math.abs(x).toFixed(2)+' points';
+const ASK=[['shift','Renewal rates against today',-2,4,.25,pts],['loss','Households with 30% less income',0,25,1,x=>x+'%'],['income','Income growth a year',0,5,.25,x=>x.toFixed(2)+'%'],['costs','Growth in other costs a year',0,6,.25,x=>x.toFixed(2)+'%']];
+const CAP={none:'Renews over the years that are left.',extend:'Spreads what is left over 30 years.',prepay:'The borrower pays 10% of the balance before renewing.'};
+function controls(){$('#asks').innerHTML=ASK.map(([k,t,a,b,s,f])=>`<div class="ask"><label for="i-${k}">${t}<output>${f(S[k])}</output></label><input type="range" id="i-${k}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${S[k]}"></div>`).join('');document.querySelectorAll('#act button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===S.action));$('#actcap').textContent=CAP[S.action]}
+let queued=false;const later=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;draw()})}};
+$('#asks').addEventListener('input',e=>{const a=ASK.find(x=>x[0]===e.target.dataset.k);S[a[0]]=+e.target.value;e.target.parentNode.querySelector('output').textContent=a[5](S[a[0]]);later()});
+$('#act').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.action=b.dataset.a;controls();draw()}});
+$('#reset').addEventListener('click',()=>{S={...S,...START};controls();draw()});
+function draw(){
+ R=M.renew(book,S);
+ $('#kpis').innerHTML=[[pc(R.up),'will pay more each month'],[cash(R.medChange),'middle change in monthly payment'],[pc(R.over,1),'of households above the 44% limit'],[big(R.atRisk),'owed by those households, of '+big(R.total)]].map(([b,t])=>`<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join('');
+ bars();plot();heat();compare();
+ $('#top').innerHTML='<tr><th>Household</th><th>Renews</th><th class="n">Balance</th><th class="n">Old payment</th><th class="n">New payment</th><th class="n">Share of income</th></tr>'+(R.list.filter(x=>x.tds>M.LIMIT).sort((a,b)=>b.tds-a.tds).slice(0,8).map(x=>`<tr><td>No. ${x.id}</td><td>${M.QUARTER(x.q)}</td><td class="n">${cash(x.bal)}</td><td class="n">${cash(x.pay)}</td><td class="n">${cash(x.newPay)}</td><td class="n">${pc(x.tds)}</td></tr>`).join('')||'<tr><td colspan="6">No household is above the limit in this scenario.</td></tr>');
+}
+function bars(){
+ const q=R.quarters,m=Math.max(120,...q.map(x=>Math.abs(x.change))),y=v=>118-v/m*88,s=$('#bars'),w=s.parentNode.clientWidth;
+ if(w<560){ // phones: one row per quarter, so the labels stay readable
+  const W=Math.max(250,w-44),mid=W*.6,k=W*.4-50;s.setAttribute('viewBox',`0 0 ${W} 370`);
+  s.innerHTML=`<line x1="${mid}" x2="${mid}" y1="0" y2="364" stroke="#ffffff3d"/>`+q.map((x,i)=>{const h=Math.abs(x.change)/m*k,up=x.change>0,Y=i*46+4;return`<text x="0" y="${Y+15}" style="fill:#f5f5f7">${M.QUARTER(i)}</text><text x="0" y="${Y+32}">from ${x.old.toFixed(1)}%</text><rect x="${up?mid:mid-h}" y="${Y+3}" width="${Math.max(1,h)}" height="28" rx="7" fill="${up?'#f5f5f7':'#6b6b72'}"/><text x="${up?mid+h+7:mid+7}" y="${Y+22}" style="fill:#f5f5f7;font-weight:600">${up?'+':''}${cash(x.change)}</text>`}).join('');return}
+ s.setAttribute('viewBox','0 0 680 270');
+ $('#bars').innerHTML=`<line x1="0" x2="680" y1="118" y2="118" stroke="#ffffff3d"/>`+q.map((x,i)=>{const X=i*85+10,h=Math.abs(y(x.change)-118),up=x.change>0;return`<rect x="${X}" y="${up?118-h:118}" width="65" height="${Math.max(1,h)}" rx="8" fill="${up?'#f5f5f7':'#6b6b72'}"/><text x="${X+32}" y="${up?110-h:136+h}" text-anchor="middle" style="fill:#f5f5f7;font-weight:600">${up?'+':''}${cash(x.change)}</text><text x="${X+32}" y="238" text-anchor="middle" style="fill:#f5f5f7">${M.QUARTER(i)}</text><text x="${X+32}" y="258" text-anchor="middle">from ${x.old.toFixed(1)}%</text>`}).join('');
+}
+const cv=$('#dots'),c=cv.getContext('2d');let P=[],hover=null;
+function plot(){
+ const d=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);
+ const l=44,b=30,max=Math.max(.6,Math.min(1,Math.max(...R.list.map(x=>x.tds)))),X=(q,j)=>l+(q+.12+j*.76)*(W-l)/8,Y=v=>10+(1-Math.min(v,max)/max)*(H-b-10);c.font='400 13px Inter,sans-serif';
+ for(let v=0;v<=max+.001;v+=.2){c.fillStyle='#a1a1a6';c.fillText(Math.round(v*100)+'%',0,Y(v)+4);c.fillStyle='#ffffff14';c.fillRect(l,Y(v),W-l,1)}
+ P=R.list.map(x=>({x:X(x.q,x.id*.618034%1),y:Y(x.tds),b:x}));
+ for(const p of P){const o=p.b.tds>M.LIMIT;c.fillStyle=o?'#fff':'#ffffff57';c.beginPath();c.arc(p.x,p.y,o?4:2.4,0,7);c.fill()}
+ c.fillStyle='#fff';for(let x=l;x<W;x+=9)c.fillRect(x,Y(M.LIMIT),4,1.5);c.textAlign='right';c.fillStyle='#111113';c.fillRect(W-66,Y(M.LIMIT)-22,66,19);c.fillStyle='#fff';c.fillText('44% limit',W-2,Y(M.LIMIT)-8);
+ c.textAlign='center';c.fillStyle='#a1a1a6';for(let q=0;q<8;q++)if(W>620||q%2===0)c.fillText(M.QUARTER(q),X(q,.5),H-6);c.textAlign='left';
+ if(hover){const p=P.find(p=>p.b.id===hover);if(p){c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,8,0,7);c.stroke()}}
+}
+for(const ev of ['pointermove','pointerdown'])cv.addEventListener(ev,e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,D=400;for(const p of P){const d=(p.x-x)**2+(p.y-y)**2;if(d<D){D=d;best=p.b}}if(!best||best.id===hover)return;hover=best.id;plot();$('#who').textContent=`Household ${best.id}: ${cash(best.loan)} at ${best.rate.toFixed(2)}%, now ${best.newRate.toFixed(2)}%. Payment goes from ${cash(best.pay)} to ${cash(best.newPay)}, and debts take ${pc(best.tds)} of income.`});
+const SH=[-1,0,1,2,3],LO=[0,5,10,20];
+function heat(){
+ const v=LO.map(l=>SH.map(s=>M.renew(book,{...S,shift:s,loss:l}).over)),top=Math.max(.08,...v.flat());
+ $('#heat').innerHTML='<tr><th scope="col">Lost income</th>'+SH.map(s=>`<th scope="col">${s?(s>0?'+':'−')+Math.abs(s)+(Math.abs(s)===1?' point':' points'):'Today'}</th>`).join('')+'</tr>'+LO.map((l,i)=>`<tr><th scope="row">${l}% of them</th>`+SH.map((s,j)=>{const k=v[i][j]/top;return`<td><button type="button" data-s="${s}" data-l="${l}" aria-pressed="${S.shift===s&&S.loss===l}" style="background:rgb(${[28,28,31].map(a=>Math.round(a+(240-a)*k)).join()});color:${k>.45?'#000':'#fff'}">${pc(v[i][j],1)}</button></td>`}).join('')+'</tr>').join('');
+ const r=v[0][2]-v[0][1],n=v[2][1]-v[0][1];$('#heatsay').textContent=`With no lost income, rates one point higher add ${(r*100).toFixed(1)} points to the share above the limit. If one household in ten loses 30% of its income, that adds ${(n*100).toFixed(1)} points with no change in rates.`;
+}
+$('#heat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {s,l}=b.dataset;S.shift=+s;S.loss=+l;controls();draw();$(`#heat [data-s="${s}"][data-l="${l}"]`).focus()});
+function compare(){
+ const rows=[['Renew as is','none'],['Extend to 30 years','extend'],['Pay 10% first','prepay']].map(([t,a])=>{const r=M.renew(book,{...S,action:a}),i=r.list.reduce((s,x)=>s+x.newPay*(a==='extend'?Math.max(360,x.years*12-60):x.years*12-60)-x.bal,0)/r.list.length;return{t,r,i}});
+ $('#cmp').innerHTML='<tr><th>Offer</th><th class="n">Above the limit</th><th class="n">Middle payment change</th><th class="n">Average interest still to pay</th></tr>'+rows.map(({t,r,i})=>`<tr><td>${t}</td><td class="n">${pc(r.over,1)}</td><td class="n">${cash(r.medChange)}</td><td class="n">${cash(i)}</td></tr>`).join('');
+}
+$('#csv').addEventListener('click',()=>{const head=['household','type','renews','original_loan','old_rate','new_rate','balance_at_renewal','old_payment','new_payment','share_of_income_before','share_of_income_after'],t=[head,...R.list.map(x=>[x.id,x.type==='ins'?'insured':'uninsured',M.QUARTER(x.q),x.loan,x.rate,x.newRate.toFixed(2),x.bal.toFixed(2),x.pay.toFixed(2),x.newPay.toFixed(2),x.tds0.toFixed(4),x.tds.toFixed(4)])].map(r=>r.join()).join('\r\n'),u=URL.createObjectURL(new Blob([t],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='renewal-scenario.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)});
+function one(){
+ const [p,r,y,n]=['p','r','y','n'].map(k=>$('#o-'+k)),bad=[p,r,y,n].filter(e=>{const b=!e.value||!e.checkValidity();e.setAttribute('aria-invalid',b);return b});
+ if(bad.length){$('#oneout').textContent='Check the amount, the rates (0 to 25%) and the years (6 to 40).';return}
+ const m=+y.value*12,a=M.payment(+p.value,+r.value,m),b=M.balance(+p.value,+r.value,m,60),z=M.payment(b,+n.value,m-60),d=Math.round(z)-Math.round(a);
+ $('#oneout').textContent=`The payment was ${cash(a)} a month. After five years, ${cash(b)} is still owed. Renewing at ${(+n.value).toFixed(2)}% makes it ${cash(z)}, which is ${Math.abs(d)<.5?'about the same':cash(Math.abs(d))+(d>0?' more':' less')} each month.`;
+}
+document.querySelectorAll('.one input').forEach(e=>e.addEventListener('input',one));
+const label=m=>new Date(m+'-15T12:00:00Z').toLocaleDateString('en-CA',{month:'long',year:'numeric',timeZone:'UTC'}),tell=(m,live)=>$('#src').textContent=`Today means the ${label(m)} average: ${S.base.ins.toFixed(2)}% insured, ${S.base.un.toFixed(2)}% uninsured. ${live?'Loaded from the Bank of Canada just now.':'Saved copy of Bank of Canada data.'}`;
+tell(M.LATEST.month,false);$('#o-n').value=S.base.un.toFixed(2);controls();draw();one();
+new ResizeObserver(()=>{plot();bars()}).observe(cv);document.fonts?.ready.then(plot);
+/* Use the newest published month if it can be reached; otherwise the saved copy above stays */
+fetch('https://www.bankofcanada.ca/valet/observations/V122667780,V122667786/json?recent=1',{signal:AbortSignal.timeout?.(6000)}).then(r=>r.json()).then(j=>{const o=j.observations[0],i=+o.V122667780.v,u=+o.V122667786.v;if(!(i>.2&&i<20&&u>.2&&u<20))return;S.base={ins:i,un:u};tell(o.d.slice(0,7),true);if(document.activeElement!==$('#o-n'))$('#o-n').value=u.toFixed(2);draw();one()}).catch(()=>{});
+}
+</script>
+</main>
+<nav class="onward" aria-label="Next project"><a href="reconcile.html"><span>Next project</span>Reconciliation</a></nav>
+<script>{const a=document.querySelector('#sb [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40}</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loan Process Simulator - Mustafa Syed</title>
+<meta name="description" content="Simulate a loan application process, find what slows it down, and compare hiring with fixing the form.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="tool.css"><link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html" aria-current="page">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
+<main class="wrap">
+<style>
+#map{display:block;width:100%;height:330px}
+.stage{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:18px;align-items:start;margin-top:18px}
+.step{padding:14px 0;border-top:1px solid var(--line)}.step h3{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:1rem}
+.count{display:flex;align-items:center;gap:4px}.count button{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%!important;background:#ffffff17;color:#fff;font-size:1.2rem!important;cursor:pointer}.count button:hover{background:#ffffff2b}.count output{min-width:1.6em;text-align:center;font-weight:600}
+.busy{display:block;height:8px;border-radius:9px;background:#ffffff1a;overflow:clip;min-width:90px;margin-top:8px}.busy i{display:block;height:100%;border-radius:9px;background:#7c7c83;transition:width .4s}.hot .busy i{background:#fff}.hot td:first-child{font-weight:600}
+.kpi small{display:block;color:var(--ink);font-size:.88rem;margin-top:6px;min-height:1.4em}
+#warn{margin-bottom:18px;padding:14px 18px;border-radius:18px;background:#f5f5f7;color:#000;font-size:.97rem}
+#hist{width:100%;height:auto;display:block;margin-top:14px}
+.right{display:grid;gap:18px}
+#plan{margin-top:16px}
+#lev td{vertical-align:middle}#lev .btn{padding:0 16px}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.right{order:-1}}
+@media(max-width:700px){#map{height:520px}#lev th:nth-child(3),#lev td:nth-child(3){display:none}#lev th,#lev td{white-space:normal;padding-right:0}#lev .n{padding-left:10px}#lev .btn{padding:0 13px;white-space:nowrap}}
+</style>
+<header>
+ <p class="eyebrow">Process improvement · Simulation · JavaScript</p>
+ <h1>Loan Process Simulator</h1>
+ <p class="sub">A fictional credit union promises an answer on personal loans within two working days, and keeps missing. Is it short of people, or is something else slowing it down? Change the process, watch the queues, and find out.</p>
+</header>
+<div class="panel">
+ <div class="row" style="justify-content:space-between"><p id="clock" class="dim" style="font-variant-numeric:tabular-nums"></p><div class="row"><button class="btn" id="play" type="button">Pause</button><div class="seg" id="speed" role="group" aria-label="Speed"><button type="button" data-s="1" aria-pressed="true">Normal</button><button type="button" data-s="4" aria-pressed="false">Fast</button></div></div></div>
+ <canvas id="map" role="img" aria-label="Applications moving from intake check to credit review, then underwriting for complex cases, then approval and funding. Results are in the tables below."></canvas>
+ <p class="cap">Each dot is one application. Dots under a step are waiting, and the circles inside it are people. Simple cases skip underwriting. Incomplete ones go back to the client.</p>
+</div>
+<div class="stage">
+ <div class="panel" aria-label="Process settings"><div class="row" style="justify-content:space-between"><h2 style="font-size:1.3rem">The process</h2><button class="btn" id="reset" type="button">Reset</button></div>
+  <div id="asks" style="margin-top:8px"></div><div id="steps"></div></div>
+ <div class="right">
+  <div class="panel"><div id="warn" role="status" hidden></div><div class="kpis" id="kpis"></div></div>
+  <div class="panel"><h2>Where the time goes</h2><div class="scroll"><table id="tbl"></table></div></div>
+  <div class="panel"><h2>How long applicants wait</h2><p class="cap" id="hcap"></p><svg id="hist" viewBox="0 0 640 210" role="img" aria-label="Spread of turnaround times"></svg></div>
+ </div>
+</div>
+<section class="panel"><h2>What would help most?</h2><p class="cap">Each row changes one thing and reruns the same applications, so luck does not decide the winner.</p>
+ <div class="scroll"><table id="lev" style="margin-top:10px"></table></div>
+ <div class="row" style="margin-top:20px"><button class="btn solid" id="find" type="button">Find the cheapest staffing that meets the target</button></div><p id="plan" class="dim" role="status"></p></section>
+<section>
+ <div class="about">
+  <div><h3>How it works</h3><p>It is a discrete-event simulation: a clock that jumps from one event to the next. Arrivals are random and service times are skewed, as in real offices. Results average 16 runs of 40 working days, after a 10-day warm-up, with a 95% margin.</p></div>
+  <div><h3>What I took from it</h3><p>At the starting settings, halving incomplete applications beats hiring any one person. Rework uses up the first step, so fixing the form costs less than adding staff. Averages hide this, because the busiest step isn't the best one to fix.</p></div>
+  <div><h3>What it can't show</h3><p>The credit union and its numbers are invented. It assumes first come, first served, with no sick days, no lunch breaks and no rush at month end. A real project would start by timing the actual work.</p></div>
+ </div>
+ <div class="scroll"><table class="tests"><tr><th>Test</th><th>Result</th></tr><tr><td>Waiting times against queueing theory (Erlang C), five set-ups</td><td>Within 3.5% in every case</td></tr><tr><td>Staffing search against all 256 combinations, four scenarios</td><td>Found the cheapest plan in 4 of 4</td></tr><tr><td>Every application that enters is finished, 40 scenarios</td><td>None lost</td></tr></table></div>
+ <p class="cap"><a href="tests/loanflow.test.js" style="color:var(--ink)">Read the tests</a></p>
+</section>
+<footer>A practice model of a fictional credit union, with invented numbers.</footer>
+<script src="js/loanflow.js"></script>
+<script>
+{
+const F=LoanFlow,$=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,pc=x=>Math.round(x*100)+'%',hrs=x=>x.toFixed(1)+' h',cash=x=>'$'+x.toFixed(2),RUNS=16;
+let cfg=F.copy(F.BASE);const start=F.replicate(F.BASE,RUNS);
+const ASK=[['perDay','Applications a day',10,80,1,x=>x],['incomplete','Arrive incomplete',0,.6,.02,pc],['complex','Need underwriting',0,1,.05,pc]];
+function controls(){
+ $('#asks').innerHTML=ASK.map(([k,t,a,b,s,f])=>`<div class="ask"><label for="i-${k}">${t}<output>${f(cfg[k])}</output></label><input type="range" id="i-${k}" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${cfg[k]}"></div>`).join('');
+ $('#steps').innerHTML=cfg.stages.map((s,i)=>`<div class="step"><h3>${s.name}<span class="count"><button type="button" data-i="${i}" data-d="-1" aria-label="One fewer person in ${s.name}">−</button><output aria-label="People in ${s.name}">${s.staff}</output><button type="button" data-i="${i}" data-d="1" aria-label="One more person in ${s.name}">+</button></span></h3><div class="ask" style="border:0;padding:4px 0 0"><label for="m-${i}">Minutes each<output>${Math.round(s.mins)}</output></label><input type="range" id="m-${i}" data-m="${i}" min="5" max="150" step="1" value="${Math.round(s.mins)}"></div></div>`).join('');
+}
+let timer;const later=()=>{clearTimeout(timer);timer=setTimeout(()=>{results();film()},90)};
+$('#asks').addEventListener('input',e=>{const a=ASK.find(x=>x[0]===e.target.dataset.k);cfg[a[0]]=+e.target.value;e.target.parentNode.querySelector('output').textContent=a[5](+e.target.value);later()});
+$('#steps').addEventListener('input',e=>{const s=cfg.stages[e.target.dataset.m];s.mins=+e.target.value;e.target.parentNode.querySelector('output').textContent=s.mins;later()});
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const s=cfg.stages[b.dataset.i];s.staff=Math.max(1,Math.min(12,s.staff+ +b.dataset.d));b.parentNode.querySelector('output').textContent=s.staff;later()});
+const use=c=>{cfg=F.copy(c);controls();results();film()};
+$('#reset').addEventListener('click',()=>{$('#plan').textContent='';use(F.BASE)});
+let L=[];
+function results(){
+ const r=F.replicate(cfg,RUNS),load=F.load(cfg),over=load.map((l,i)=>l>=cfg.stages[i].staff),hot=r.wait.map((w,i)=>w*(i===2?cfg.complex:1)).reduce((m,w,i,a)=>w>a[m]?i:m,0);
+ const diff=(a,b,f,up)=>{const d=a-b;return Math.abs(d)<.005*Math.max(1,Math.abs(b))?'Same as the start':f(Math.abs(d))+(d>0?' more':' less')+' than the start'};
+ $('#warn').hidden=!over.some(Boolean);$('#warn').textContent=over.some(Boolean)?'More work arrives than people can finish at: '+cfg.stages.filter((_,i)=>over[i]).map(s=>s.name.toLowerCase()).join(', ')+'. The queue there never stops growing, so these results get worse the longer it runs.':'';
+ $('#kpis').innerHTML=[[pc(r.onTime.mean),`answered within two working days (goal ${pc(cfg.goal)}, margin ±${(r.onTime.ci*100).toFixed(1)} points)`,diff(r.onTime.mean*100,start.onTime.mean*100,x=>x.toFixed(1)+' points')],[hrs(r.mean.mean),'average, in working hours',diff(r.mean.mean,start.mean.mean,hrs)],[hrs(r.p90.mean),'nine in ten are done by',diff(r.p90.mean,start.p90.mean,hrs)],[cash(r.cost),'staff cost per application',diff(r.cost,start.cost,cash)]].map(([b,t,d])=>`<div class="kpi"><b>${b}</b><span>${t}</span><small>${d}</small></div>`).join('');
+ $('#tbl').innerHTML='<tr><th>Step</th><th>Time busy</th><th class="n">Average wait</th></tr>'+cfg.stages.map((s,i)=>`<tr class="${i===hot?'hot':''}"><td>${s.name}${i===hot?', longest total wait':''}</td><td>${pc(r.use[i])}<span class="busy"><i style="width:${Math.min(100,r.use[i]*100)}%"></i></span></td><td class="n">${hrs(r.wait[i])}</td></tr>`).join('');
+ hist(r.times);
+ L=F.levers(cfg,RUNS);$('#lev').innerHTML='<tr><th>Change</th><th class="n">On time</th><th class="n">Average time saved</th><th class="n">Cost per application</th><th></th></tr>'+L.map((l,i)=>`<tr><td>${l.name}</td><td class="n">${l.onTime>=0?'+':'−'}${Math.abs(l.onTime*100).toFixed(1)} pts</td><td class="n">${l.saved.toFixed(1)} h</td><td class="n">${l.cost>.005?'+'+cash(l.cost):'No added staff'}</td><td class="n"><button class="btn" type="button" data-l="${i}" aria-label="Try it: ${l.name}">Try it</button></td></tr>`).join('');
+}
+$('#lev').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){use(L[b.dataset.l].cfg);$('#plan').textContent='Applied. The results and the animation above now use this change.'}});
+$('#find').addEventListener('click',()=>{const b=$('#find');b.disabled=true;$('#plan').textContent='Testing staffing plans…';setTimeout(()=>{const c=F.cheapest(cfg);b.disabled=false;
+ if(!c){$('#plan').textContent='No plan with up to 16 extra people met the target. The delay is probably outside these steps, such as time spent waiting for clients.';return}
+ const r=F.replicate(c,RUNS);use(c);$('#plan').textContent='Cheapest plan found: '+c.stages.map(s=>s.staff+' in '+s.name.toLowerCase()).join(', ')+'. That gives '+pc(r.onTime.mean)+' on time at '+cash(r.cost)+' an application.'},30)});
+let shown=[];
+function hist(t){shown=t;
+ const max=40,bins=Array(20).fill(0);t.forEach(x=>bins[Math.min(19,Math.floor(x/max*20))]++);const top=Math.max(...bins),W=Math.max(270,Math.min(640,$('#hist').parentNode.clientWidth-40)),X=x=>8+x/max*(W-16),bw=X(2)-X(0)-4;$('#hist').setAttribute('viewBox',`0 0 ${W} 210`);
+ $('#hcap').textContent='Working hours from arrival to answer. White bars met the two-day promise, which is '+cfg.target+' working hours.';
+ $('#hist').innerHTML=bins.map((n,i)=>{const h=n/top*150;return`<rect x="${X(i*2)+2}" y="${165-h}" width="${bw}" height="${Math.max(n?1.5:0,h)}" rx="${Math.min(4,bw/3)}" fill="${i*2+1<cfg.target?'#f5f5f7':'#6b6b72'}"><title>${i===19?'38 hours or more':i*2+' to '+(i*2+2)+' hours'}: ${(n/t.length*100).toFixed(1)}%</title></rect>`}).join('')+`<line x1="${X(cfg.target)}" x2="${X(cfg.target)}" y1="6" y2="165" stroke="#f5f5f7" stroke-dasharray="3 5"/><text x="${X(cfg.target)+8}" y="18">Two working days</text>`+[0,10,20,30].map(h=>`<text x="${X(h)}" y="190">${h} h</text>`).join('')+`<text x="${W-8}" y="190" text-anchor="end">38 h+</text>`;
+}
+
+/* ---- The moving map ---- */
+const cv=$('#map'),c=cv.getContext('2d');let W,H,tall,box=[],T=[],ti=0,now=0,dots=new Map(),Q=[],slot=[],out=0,playing=!calm,speed=1,seen=true,raf=0,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;if(!W)return;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);tall=W<680;
+ box=cfg.stages.map((_,i)=>tall?{x:8,y:52+i*116,w:Math.min(170,W*.5),h:82}:{x:W*.07+i*W*.235,y:96,w:W*.165,h:92});still()}
+const put=(d,x,y,snap)=>{d.tx=x;d.ty=y;if(snap||d.x===undefined){d.x=x;d.y=y}};
+function place(snap){
+ Q.forEach((q,i)=>{const b=box[i];q.forEach((id,k)=>{const d=dots.get(id),per=tall?Math.max(4,Math.floor((W-b.x-b.w-34)/13)):Math.max(5,Math.floor(b.w/13)),r=Math.floor(k/per),col=k%per;d.hide=r>5;put(d,tall?b.x+b.w+22+col*13:b.x+8+col*13,tall?b.y+14+r*13:b.y+b.h+22+r*13,snap)})});
+ slot.forEach((s,i)=>s.forEach((id,k)=>{if(id===undefined||id===null)return;const p=seat(i,k),d=dots.get(id);d.hide=false;put(d,p[0],p[1],snap)}));
+}
+function seat(i,k){const b=box[i],n=cfg.stages[i].staff,per=Math.min(6,n),r=Math.floor(k/6),gap=Math.min(24,(b.w-24)/per);return[b.x+b.w/2+(k%6-(Math.min(6,n-r*6)-1)/2)*gap,b.y+b.h-(n>6?36:26)+r*20]}
+function free(id){for(const s of slot){const k=s.indexOf(id);if(k>=0)s[k]=null}}
+function step([t,what,id,i]){
+ let d=dots.get(id);if(!d){d={};dots.set(id,d);const b=box[0];d.x=tall?b.x+b.w/2:-10;d.y=tall?-10:b.y+b.h/2}
+ if(what==='join'){free(id);d.away=false;Q[i].push(id)}else if(what==='start'){const k=Q[i].indexOf(id);if(k>=0)Q[i].splice(k,1);let s=0;while(slot[i][s]!=null)s++;slot[i][s]=id}
+ else if(what==='client'){free(id);d.away=true;d.hide=false;const b=box[0];put(d,(tall?b.x+b.w+20:b.x+14)+Math.random()*(tall?W-b.w-60:b.w-28),tall?b.y-24-Math.random()*16:26+Math.random()*24)}
+ else{free(id);out++;d.gone=true;d.hide=false;const b=box[3];put(d,tall?b.x+b.w/2:W+14,tall?H+14:b.y+b.h/2)}
+}
+function film(){T=[];F.simulate({...cfg,warm:0,days:25},7,T);ti=0;now=0;out=0;dots=new Map();Q=cfg.stages.map(()=>[]);slot=cfg.stages.map(()=>[]);while(ti<T.length&&T[ti][0]<F.HOURS*2)step(T[ti++]);now=F.HOURS*2;for(const [id,d] of dots)if(d.gone)dots.delete(id);still()}
+function still(){if(!box.length||!Q.length)return;place(!playing);paint()}
+function paint(){
+ c.clearRect(0,0,W,H);c.font='500 14px Inter,sans-serif';c.textBaseline='alphabetic';c.lineWidth=1.5;c.strokeStyle='#ffffff30';
+ const mid=b=>b.y+b.h/2,line=f=>{c.beginPath();f();c.stroke()};
+ if(tall){line(()=>{for(let i=0;i<3;i++){const x=box[i].x+box[i].w/2;c.moveTo(x,box[i].y+box[i].h);c.lineTo(x,box[i+1].y)}});c.setLineDash([3,5]);line(()=>{const a=box[1],b=box[3];c.moveTo(a.x+14,a.y+a.h);c.lineTo(b.x+14,b.y)});c.setLineDash([])}
+ else{line(()=>{c.moveTo(0,mid(box[0]));c.lineTo(box[0].x,mid(box[0]));for(let i=0;i<3;i++){c.moveTo(box[i].x+box[i].w,mid(box[i]));c.lineTo(box[i+1].x,mid(box[i+1]))}c.moveTo(box[3].x+box[3].w,mid(box[3]));c.lineTo(W,mid(box[3]))});
+  c.setLineDash([3,5]);line(()=>{const a=box[1],b=box[3];c.moveTo(a.x+a.w*.8,a.y);c.bezierCurveTo(a.x+a.w,a.y-74,b.x,b.y-74,b.x+b.w*.2,b.y)});c.setLineDash([]);c.fillStyle='#a1a1a6';c.textAlign='center';c.fillText('Simple cases skip underwriting',(box[1].x+box[3].x+box[3].w)/2,28)}
+ c.fillStyle='#a1a1a6';c.textAlign='left';c.fillText('With the client',box[0].x,tall?22:16);
+ box.forEach((b,i)=>{c.fillStyle='#1d1d20';c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,20);c.fill();c.strokeStyle='#ffffff2b';c.stroke();
+  c.fillStyle='#f5f5f7';c.textAlign='center';const w=cfg.stages[i].name,small=c.measureText(w).width>b.w-16;if(small)c.font='500 12px Inter,sans-serif';c.fillText(w,b.x+b.w/2,b.y+26,b.w-14);c.font='500 14px Inter,sans-serif';
+  for(let k=0;k<cfg.stages[i].staff;k++){const [x,y]=seat(i,k);c.strokeStyle='#8e8e95';c.beginPath();c.arc(x,y,8.5,0,7);c.stroke()}
+  const n=Q[i].length;if(n){c.fillStyle='#c7c7cc';c.textAlign=tall?'left':'center';const rows=Math.min(6,Math.ceil(n/(tall?Math.max(4,Math.floor((W-b.x-b.w-34)/13)):Math.max(5,Math.floor(b.w/13)))));c.fillText(n+' waiting',tall?b.x+b.w+16:b.x+b.w/2,tall?b.y+26+rows*13:b.y+b.h+38+rows*13)}});
+ c.fillStyle='#fff';for(const d of dots.values()){if(d.hide)continue;c.globalAlpha=d.away?.5:1;c.beginPath();c.arc(d.x,d.y,4.6,0,7);c.fill()}c.globalAlpha=1;
+ const day=Math.floor(now/F.HOURS)+1;$('#clock').textContent='Day '+day+' · '+out+' answered';
+}
+function tickMap(t){
+ raf=0;if(!playing||!seen||document.hidden)return;raf=requestAnimationFrame(tickMap);const dt=Math.min(.05,(t-last)/1000||0);last=t;now+=dt*speed*1.1;
+ while(ti<T.length&&T[ti][0]<=now)step(T[ti++]);if(ti>=T.length)film();
+ place();const k=1-Math.exp(-dt*(speed>1?16:8));for(const [id,d] of dots){d.x+=(d.tx-d.x)*k;d.y+=(d.ty-d.y)*k;if(d.gone&&Math.hypot(d.tx-d.x,d.ty-d.y)<3)dots.delete(id)}
+ paint();
+}
+const wake=()=>{if(!raf&&playing&&seen){last=performance.now();raf=requestAnimationFrame(tickMap)}};
+$('#play').addEventListener('click',()=>{playing=!playing;$('#play').textContent=playing?'Pause':'Play';wake()});if(calm)$('#play').textContent='Play';
+$('#speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;document.querySelectorAll('#speed button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+new IntersectionObserver(E=>{seen=E.at(-1).isIntersecting;wake()}).observe(cv);document.addEventListener('visibilitychange',wake);
+controls();results();size();film();new ResizeObserver(()=>{if(cv.clientWidth&&(cv.clientWidth!==W||cv.clientHeight!==H)){size();place(true);paint();hist(shown)}}).observe(cv);document.fonts?.ready.then(still);wake();
+}
+</script>
+</main>
+<nav class="onward" aria-label="Next project"><a href="renewal.html"><span>Next project</span>Mortgage Renewals</a></nav>
+<script>{const a=document.querySelector('#sb [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40}</script>
+</body>
+</html>

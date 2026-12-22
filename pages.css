@@ -57,3 +57,10 @@ html{background:#000}html body{background:none;position:relative}
  h1{animation:arrive .9s cubic-bezier(.2,.8,.2,1) backwards}
  @keyframes arrive{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
 }
+
+/* Next project, at the end of each project page */
+.onward{max-width:1180px;margin:56px auto 0}
+.onward a{display:block;padding:26px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:600;letter-spacing:-.045em;line-height:1.1;transition:opacity .3s}
+.onward span{display:block;font-size:.95rem;font-weight:400;letter-spacing:-.011em;color:var(--ink2);margin-bottom:8px}
+.onward a:hover{opacity:.72}
+#sb .sbt a{flex:none}

@@ -9,7 +9,7 @@ html body{margin:0;padding-top:56px!important}
 #sb .sbt{display:flex;gap:2px;overflow-x:auto;min-width:0;scrollbar-width:none;flex:1}
 #sb .sbt::-webkit-scrollbar{display:none}
 #sb .sbt a[aria-current=page]{color:#FFFFFF;border-bottom-color:#FFFFFF;border-radius:0}
-</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html" aria-current="page">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
+</style></head><body><div id="sb"><a class="back" href="index.html#projects">&larr; Portfolio</a><div class="sbt" role="navigation" aria-label="Projects"><a href="ttc.html">TTC Delays</a><a href="loanflow.html">Loan Process</a><a href="renewal.html">Mortgage Renewals</a><a href="reconcile.html">Reconciliation</a><a href="pipeda.html">PIPEDA</a><a href="risk.html">Risk Assessment</a><a href="seclog.html">Log Hunt</a><a href="subnet.html">Subnets</a><a href="aipolicy.html">AI Policy</a><a href="bizcase.html" aria-current="page">Business Case</a><a href="cvss.html">CVSS Triage</a><a href="games.html">Game Dev</a></div></div>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
@@ -68,7 +68,7 @@ footer{margin-top:28px;font-family:var(--f-mono);font-size:.76rem;color:var(--in
     <div class="verdict" id="verdict"></div>
     <section class="card"><h2>Five-year cash flow</h2><p class="cap">Bars show net cash in each year (year 0 is the upfront spend). The line is the running total: where it crosses zero is the payback point.</p><div id="cf"></div>
       <div class="tbl"><table id="tbl"></table></div></section>
-    <section class="card"><h2>What the decision depends on</h2><p class="cap">Each assumption is moved 20% up and down on its own. Gold bars raise the value, red bars lower it. The longest bar is the assumption to check first.</p><div id="tor"></div></section>
+    <section class="card"><h2>What the decision depends on</h2><p class="cap">Each assumption is moved 20% up and down on its own. White bars raise the value, red bars lower it. The longest bar is the assumption to check first.</p><div id="tor"></div></section>
   </main>
 </div>
 <section class="notes">
@@ -163,4 +163,6 @@ function torChart(){
 build();setAll();draw();
 document.getElementById("reset").addEventListener("click",function(){setAll();draw();});
 </script>
+<nav class="onward" aria-label="Next project"><a href="cvss.html"><span>Next project</span>CVSS Triage</a></nav>
+<script>{const a=document.querySelector('#sb [aria-current]');if(a)a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-40}</script>
 </body></html>
