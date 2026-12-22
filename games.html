@@ -476,11 +476,10 @@ section::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   background: linear-gradient(#fff,#fff) top left / 14px 1px, linear-gradient(#fff,#fff) top left / 1px 14px, linear-gradient(#fff,#fff) top right / 14px 1px, linear-gradient(#fff,#fff) top right / 1px 14px, linear-gradient(#fff,#fff) bottom left / 14px 1px, linear-gradient(#fff,#fff) bottom left / 1px 14px, linear-gradient(#fff,#fff) bottom right / 14px 1px, linear-gradient(#fff,#fff) bottom right / 1px 14px; background-repeat: no-repeat; }
 .pcard:hover::before, .pcard:focus-within::before, .tile:hover::after, .badge:hover::before, .badge:focus-visible::before { inset: 6px; opacity: 1; }
 .pcard:hover, .pcard:focus-within { box-shadow: 0 0 0 1px #fff, 0 18px 40px rgba(0,0,0,.6), 0 0 30px rgba(255,255,255,.07); }
-.pimg img { filter: grayscale(1) contrast(1.05); transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
-.pcard:hover .pimg img, .pcard:focus-within .pimg img { filter: grayscale(0); }
+.pimg img { transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
 .pimg i { background: #000; }
 .chip[aria-pressed="true"] { color: #000; }
-.badge img { filter: grayscale(1); transition: filter .3s; }
+.badge img {  }
 .badge:hover img, .badge:focus-visible img { filter: none; }
 
 /* paths: a step pinged from the radar */
