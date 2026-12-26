@@ -1,30 +1,28 @@
-# Mustafa Syed portfolio
+# Mustafa Syed: portfolio
 
-Static site, no build step. Open index.html.
+**[mustafa-syed.vercel.app](https://mustafa-syed.vercel.app)**
 
-- index.html: home page
-- pages.css: shared look for the project and game pages
-- tool.css: layout for the three business tools
-- js/: the logic behind the three business tools, with no libraries
-- tests/: tests for those tools and for the PIPEDA, AI policy and CHIP-8 pages. Run them with: node --test tests/*.test.js
-- checks/: Python checks. cases.js and check.py compare the subnet, business case and CVSS calculators with separate Python code. ttc.py recalculates the TTC numbers from the City file
-- img/: images
+Cybersecurity, privacy, data, business analysis and game projects that run in the browser. A static site with no build step.
 
-## The business tools
+## What's here
+| Folder or file | Contents |
+| --- | --- |
+| `index.html` | Home page |
+| Other `.html` pages | One page per project or game |
+| `js/` | Logic for the reconciliation, loan process and mortgage renewal tools, with no libraries |
+| `ssh-detector/` | Generates a week of SSH logins with four hidden attacks, then finds them |
+| `donations/` | SQLite database and queries for the food drive analysis |
+| `tests/`, `checks/` | JavaScript tests and independent Python checks |
 
-- reconcile.html: matches a bank statement to a ledger. Amounts are whole cents. Strong evidence is matched automatically, and weak evidence becomes a question for a person.
-- loanflow.html: a discrete-event simulation of a loan process, checked against queueing theory (Erlang C).
-- renewal.html: renews 1,200 simulated mortgages at Bank of Canada rates. The households are simulated; the rates and typical loan-to-income ratios are published figures.
+## Run it
+Open `index.html`. For the tests and Python projects:
 
-## The two Python projects
+```
+node --test tests/*.test.js
+python3 ssh-detector/detect.py
+python3 donations/donations.py
+```
+On Windows, use `py` instead of `python3`.
 
-These are rebuilt versions. The original files were lost, so the data was generated again and the figures on the site come from this code. All data is synthetic. They need Python 3 and nothing else.
-
-- donations/: builds a SQLite database from schema.sql, fills it with seeded data and runs the three queries on the home page.
-  - Run: py donations/donations.py
-  - Test: py donations/test_donations.py
-- ssh-detector/: generates a week of SSH logins with four hidden attacks, then finds them with four rules.
-  - Run: py ssh-detector/detect.py
-  - Test: py ssh-detector/test_detect.py
-
-The tests also check that index.html and seclog.html show the same figures the code produces. On Mac or Linux, use python3 instead of py.
+## About the data
+The SSH and donation projects are rebuilt versions: the original files were lost, so the data was generated again and the figures on the site come from this code. Their data is synthetic. Mortgage households are simulated, using published rates.
